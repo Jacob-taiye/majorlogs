@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Majorlogs Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://korablobstorage.blob.core.windows.net/modal-bucket/korapay-collections.min.js"></script>
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --primary:#b90035; --primary-dim:#a2002d; --primary-container:#ff7481;
+  --on-primary:#ffefef;
+  --secondary:#9d365c; --secondary-container:#ffc1d1;
+  --tertiary:#6b46ae; --tertiary-container:#c1a0ff; --on-tertiary:#f9efff;
+  --surface:#f6f6ff; --surface-low:#eef0ff; --surface-container:#e2e7ff;
+  --surface-high:#d9e2ff; --surface-highest:#d1dcff;
+  --on-surface:#272e42; --on-surface-variant:#535b71;
+  --outline:#6f768e; --outline-variant:#a5adc6;
+  --success:#059669; --error:#b02500;
+  --card-bg:#ffffff; --border:#e2e7ff;
+  --shadow:0 8px 24px -4px rgba(39,46,66,0.08);
+}
+[data-theme="dark"] {
+  --surface:#0a0d1a; --surface-low:#111527; --surface-container:#1a1f35;
+  --surface-high:#22293d; --surface-highest:#2b3350;
+  --card-bg:#111527; --border:#1e2540;
+  --on-surface:#e8ecff; --on-surface-variant:#9ba3c0;
+  --outline-variant:#2e3655;
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;transition:background-color .25s,border-color .25s;}
+html,body{overflow-x:hidden;max-width:100%;}
+body{background:var(--surface);color:var(--on-surface);display:flex;min-height:100vh;}
+
+/* ─── MATERIAL ICONS ─────────────────────────────────── */
+.mi{font-family:'Material Symbols Outlined';font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+.mi.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+
+/* ─── SIDEBAR ────────────────────────────────────────── */
+aside{width:260px;background:var(--card-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:28px 16px;position:fixed;height:100vh;z-index:100;overflow-y:auto;}
+.logo{font-size:1.35rem;font-weight:900;font-style:italic;letter-spacing:-0.05em;color:var(--primary);text-decoration:none;margin-bottom:36px;padding-left:10px;display:block;}
+.nav-menu{list-style:none;flex:1;}
+.nav-item{margin-bottom:3px;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;color:var(--on-surface-variant);font-weight:600;border-radius:14px;cursor:pointer;transition:all .2s;border:none;background:none;width:100%;font-size:0.93rem;}
+.nav-link:hover,.nav-link.active{background:rgba(185,0,53,0.08);color:var(--primary);}
+.nav-link .mi{font-size:20px;}
+
+/* ─── MAIN ───────────────────────────────────────────── */
+main{flex:1;margin-left:260px;display:flex;flex-direction:column;min-height:100vh;}
+
+/* ─── TOP NAV ────────────────────────────────────────── */
+nav.topnav{height:66px;background:rgba(246,246,255,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:90;}
+[data-theme="dark"] nav.topnav{background:rgba(10,13,26,0.8);}
+.user-nav{display:flex;align-items:center;gap:10px;}
+.balance-chip{background:var(--surface-low);padding:7px 14px;border-radius:100px;font-weight:700;font-size:0.9rem;color:var(--primary);display:flex;align-items:center;gap:6px;border:1px solid var(--border);}
+.icon-btn{background:none;border:1px solid var(--border);width:38px;height:38px;border-radius:12px;cursor:pointer;color:var(--on-surface-variant);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.user-profile{display:flex;align-items:center;gap:10px;padding-left:4px;}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--primary-container);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800;font-size:.85rem;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--on-surface);padding:6px;border-radius:10px;align-items:center;justify-content:center;}
+
+/* ─── ANNOUNCEMENT BANNER ────────────────────────────── */
+#announce-banner{display:none;background:var(--primary);color:white;padding:10px 20px;text-align:center;font-weight:600;font-size:.87rem;position:sticky;top:66px;z-index:89;}
+#announce-banner button{background:rgba(255,255,255,.22);border:none;color:white;padding:2px 10px;border-radius:6px;cursor:pointer;margin-left:10px;font-weight:700;}
+
+/* ─── CONTENT ────────────────────────────────────────── */
+.content-area{padding:28px;flex:1;}
+.tab-content{display:none;animation:fadeIn .3s ease;}
+.tab-content.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── BENTO / HERO ───────────────────────────────────── */
+.hero-card{background:linear-gradient(135deg,var(--primary),var(--primary-container));border-radius:28px;padding:24px;color:var(--on-primary);box-shadow:0 12px 32px -8px rgba(185,0,53,.35);position:relative;overflow:hidden;}
+.hero-card::after{content:'';position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;background:rgba(255,255,255,.1);border-radius:50%;filter:blur(24px);}
+.bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.bento-full{grid-column:1/-1;}
+.bento-stat{background:var(--card-bg);border:1px solid var(--border);border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);}
+
+/* ─── STATS GRID ─────────────────────────────────────── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0;}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);}
+
+/* ─── SERVICE ROWS (new style) ───────────────────────── */
+.service-row{background:var(--surface-low);border:1.5px solid var(--border);border-radius:22px;padding:4px;margin-bottom:10px;transition:transform .15s;}
+.service-row:hover{transform:translateY(-2px);}
+.service-row-inner{background:var(--card-bg);border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.service-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.service-chevron{width:38px;height:38px;border-radius:50%;background:var(--surface-container);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;}
+
+/* ─── GALLERY / GALLERY CARD ─────────────────────────── */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:14px;}
+.gallery-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s;}
+.gallery-card:hover{transform:translateY(-4px);}
+.gallery-preview{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--border);}
+
+/* ─── BUTTONS ────────────────────────────────────────── */
+.btn-primary,.btn-secondary{border:none;padding:10px 20px;border-radius:12px;font-weight:700;cursor:pointer;transition:all .2s;color:white;font-family:inherit;font-size:.9rem;}
+.btn-primary{background:var(--primary);}
+.btn-secondary{background:var(--tertiary);}
+.btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px);opacity:.9;}
+.btn-hero{background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:none;padding:9px 18px;border-radius:14px;color:white;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s;}
+.btn-hero:hover{background:rgba(255,255,255,.32);}
+.btn-hero-white{background:white;color:var(--primary);border:none;padding:9px 18px;border-radius:14px;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.15);}
+
+/* ─── TOPUP PANEL ────────────────────────────────────── */
+.topup-panel{position:fixed;right:-460px;top:0;width:460px;height:100vh;background:var(--card-bg);box-shadow:-4px 0 24px rgba(0,0,0,.12);transition:right .3s ease;z-index:200;overflow-y:auto;}
+.topup-panel.active{right:0;}
+.topup-panel-content{padding:28px;}
+.quick-amount{background:var(--primary);color:white;border:none;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.82rem;transition:all .2s;}
+.quick-amount:hover{opacity:.85;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;margin-bottom:6px;font-weight:600;color:var(--on-surface);font-size:.88rem;}
+.form-group input{width:100%;padding:11px;border:1.5px solid var(--border);border-radius:12px;font-size:.93rem;background:var(--surface-low);color:var(--on-surface);}
+.form-group input:focus{outline:none;border-color:var(--primary);}
+
+/* ─── MODALS ─────────────────────────────────────────── */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.modal-content{background:var(--card-bg);border-radius:24px;padding:32px;max-width:540px;width:92%;box-shadow:0 25px 50px rgba(0,0,0,.2);animation:slideUp .3s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#toast-container{position:fixed;top:86px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:340px;width:calc(100% - 40px);}
+.toast{padding:12px 15px;border-radius:16px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:.87rem;box-shadow:0 8px 24px rgba(0,0,0,.13);pointer-events:all;cursor:pointer;animation:toastIn .3s cubic-bezier(.34,1.56,.64,1) forwards;border-left:4px solid transparent;}
+.toast.success{background:#f0fdf4;color:#166534;border-left-color:#22c55e;}
+.toast.error{background:#fef2f2;color:#991b1b;border-left-color:#ef4444;}
+.toast.info{background:#eff6ff;color:#1e40af;border-left-color:#3b82f6;}
+.toast.warning{background:#fffbeb;color:#92400e;border-left-color:#f59e0b;}
+.toast-close{margin-left:auto;background:none;border:none;cursor:pointer;font-size:.9rem;opacity:.5;color:inherit;}
+@keyframes toastIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(50px)}}
+#confirmModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;align-items:center;justify-content:center;}
+#confirmModal.active{display:flex;}
+.cm-box{background:var(--card-bg);border-radius:24px;padding:32px 28px;max-width:380px;width:92%;box-shadow:0 25px 60px rgba(0,0,0,.25);animation:slideUp .3s ease;text-align:center;}
+.cm-icon{font-size:2.6rem;margin-bottom:10px;}
+.cm-box h3{margin:0 0 8px;}
+.cm-box p{margin:0 0 22px;color:var(--on-surface-variant);font-size:.9rem;line-height:1.5;}
+.cm-btns{display:flex;gap:10px;}
+.cm-btns button{flex:1;padding:11px;border:none;border-radius:12px;font-weight:700;cursor:pointer;}
+.cm-cancel{background:var(--surface-container);color:var(--on-surface);}
+.cm-confirm-btn{background:var(--primary);color:white;}
+#purchaseModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99998;align-items:center;justify-content:center;padding:16px;}
+#purchaseModal.active{display:flex;}
+.pm-box{background:var(--card-bg);border-radius:24px;padding:26px;max-width:490px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.3);animation:slideUp .3s ease;max-height:85vh;overflow-y:auto;}
+.pm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--border);}
+.pm-header-left{display:flex;align-items:center;gap:10px;}
+.pm-emoji{font-size:1.7rem;}
+.pm-close{background:none;border:1px solid var(--border);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:1rem;color:var(--on-surface-variant);display:flex;align-items:center;justify-content:center;}
+.pm-summary{background:var(--surface-low);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap;}
+.pm-summary-item{display:flex;flex-direction:column;gap:2px;}
+.pm-summary-item small{font-size:.7rem;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.5px;}
+.pm-summary-item strong{font-size:.92rem;color:var(--on-surface);font-weight:800;}
+.pm-accounts-label{font-size:.78rem;font-weight:700;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.pm-account-row{display:flex;align-items:center;gap:8px;background:var(--surface-low);border:1px solid var(--border);border-radius:12px;padding:9px 11px;margin-bottom:7px;}
+.pm-account-row span{flex:1;font-size:.83rem;font-family:monospace;color:var(--on-surface);word-break:break-all;}
+.pm-copy-btn{background:var(--primary);color:white;border:none;padding:5px 11px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.73rem;white-space:nowrap;flex-shrink:0;}
+.pm-copy-btn.copied{background:#10b981;}
+.pm-footer{margin-top:16px;display:flex;gap:10px;}
+.pm-copy-all{flex:1;background:var(--tertiary);color:white;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:.88rem;cursor:pointer;}
+.pm-done{flex:1;background:var(--primary);color:white;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:.88rem;cursor:pointer;}
+
+/* ─── BOOSTING ───────────────────────────────────────── */
+.boost-category-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface-low);border-radius:14px;cursor:pointer;border:1px solid var(--border);margin-bottom:6px;}
+.boost-category-header:hover{border-color:var(--primary);}
+.boost-category-header h3{margin:0;font-size:.93rem;flex:1;}
+.boost-category-body{display:none;margin-bottom:12px;}
+.boost-category-body.open{display:block;}
+.boost-service-row{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;margin-bottom:7px;flex-wrap:wrap;cursor:pointer;transition:all .2s;}
+.boost-service-row:hover,.boost-service-row.selected{border-color:var(--primary);background:rgba(185,0,53,.04);}
+.boost-service-row.selected{border-width:2px;}
+.boost-order-box{background:var(--card-bg);border:2px solid var(--primary);border-radius:22px;padding:22px;margin-top:18px;}
+
+/* ─── MISC ───────────────────────────────────────────── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;}
+.sidebar-overlay.active{display:block;}
+.whatsapp-btn{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.45);transition:all .3s;z-index:9999;font-size:28px;}
+.whatsapp-btn:hover{transform:scale(1.1);}
+.search-input{width:100%;padding:11px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--on-surface);font-size:.92rem;font-family:inherit;margin-bottom:16px;}
+.search-input:focus{outline:none;border-color:var(--primary);}
+.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--on-surface-variant);margin-bottom:12px;}
+
+/* ─── BOTTOM NAV (mobile only) ───────────────────────── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;width:100%;z-index:95;}
+.bottom-nav-inner{background:rgba(255,255,255,.75);backdrop-filter:blur(20px);border-top:1px solid var(--border);border-radius:24px 24px 0 0;display:flex;justify-content:space-around;align-items:center;padding:10px 8px 20px;}
+[data-theme="dark"] .bottom-nav-inner{background:rgba(10,13,26,.8);}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--on-surface-variant);border:none;background:none;padding:6px 10px;border-radius:14px;transition:color .2s;}
+.bn-item.active,.bn-item:hover{color:var(--primary);}
+.bn-item .mi{font-size:22px;}
+.bn-item span.label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:900px){aside{width:210px;}main{margin-left:210px;}.content-area{padding:20px 14px;}}
+@media(max-width:768px){
+  aside{transform:translateX(-100%);width:260px;z-index:200;box-shadow:4px 0 24px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  aside.open{transform:translateX(0);}
+  main{margin-left:0;width:100%;padding-bottom:80px;}
+  .hamburger{display:flex;}
+  nav.topnav{padding:0 14px;gap:8px;}
+  .user-info{display:none;}
+  .content-area{padding:14px 10px;}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .topup-panel{width:100%;right:-100%;}
+  .whatsapp-btn{bottom:84px;right:14px;}
+  .bottom-nav{display:block;}
+}
+@media(max-width:480px){
+  nav.topnav{height:56px;}
+  .stats-grid{gap:8px;margin:12px 0;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .bento-grid{gap:10px;}
+}
+@media(max-width:360px){
+  .stats-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <a href="#" class="logo">Majorlogs</a>
+  <ul class="nav-menu">
+    <li class="nav-item"><button class="nav-link active" onclick="showTab('dashboard',this)"><span class="mi fill">dashboard</span><span>Dashboard</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('social_logins',this)"><span class="mi">storefront</span><span>Social Market</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('tools',this)"><span class="mi">build</span><span>Tools & Updates</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('format',this)"><span class="mi">description</span><span>Format</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('pictures',this)"><span class="mi">photo_library</span><span>Working Pictures</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('virtual_numbers',this)"><span class="mi">vpn_key</span><span>Virtual Numbers</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('boosting',this)"><span class="mi fill">bolt</span><span>Social Boosting</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="showTab('transactions',this)"><span class="mi">receipt_long</span><span>Transactions</span></button></li>
+    <li class="nav-item"><button class="nav-link" onclick="openTopupPanel()"><span class="mi fill">add_circle</span><span>Top Up Balance</span></button></li>
+    <li class="nav-item" style="margin-top:10px;"><a class="nav-link" style="color:#ef4444;" href="login.html"><span class="mi">logout</span><span>Log out</span></a></li>
+  </ul>
+</aside>
+
+<main>
+  <nav class="topnav">
+    <button class="hamburger" onclick="toggleSidebar()"><span class="mi">menu</span></button>
+    <div class="user-nav">
+      <div class="balance-chip"><span class="mi fill" style="font-size:16px;">wallet</span><span id="topBalance">₦0.00</span></div>
+      <button class="icon-btn" id="themeToggle">🌙</button>
+      <div class="user-profile">
+        <div class="user-info" style="text-align:right;">
+          <p id="topUserName" style="font-weight:700;font-size:.88rem;">Loading...</p>
+          <p style="font-size:.7rem;color:var(--on-surface-variant);">Premium Member</p>
+        </div>
+        <div class="avatar" id="avatarInitials">?</div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="announce-banner">
+    <span id="announce-text"></span>
+    <button onclick="document.getElementById('announce-banner').style.display='none'">✕ Dismiss</button>
+  </div>
+
+  <div class="content-area">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-content active">
+      <div style="margin-bottom:20px;">
+        <h1 style="font-size:1.5rem;font-weight:800;">Welcome back, <span id="userNameGreeting">User</span>!</h1>
+        <p style="color:var(--on-surface-variant);font-size:.9rem;">Your social dominance is growing today.</p>
+      </div>
+      <!-- Bento Hero -->
+      <div class="bento-grid">
+        <div class="bento-full hero-card">
+          <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;opacity:.8;margin-bottom:4px;">Current Balance</p>
+          <h2 id="user-stat-balance" style="font-size:2.4rem;font-weight:900;letter-spacing:-.03em;margin-bottom:18px;">₦0.00</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-hero" onclick="openTopupPanel()"><span class="mi" style="font-size:18px;">add_circle</span> Add Funds</button>
+            <button class="btn-hero-white" onclick="showTab('transactions',null)"><span class="mi" style="font-size:18px;color:var(--primary);">history</span> History</button>
+          </div>
+        </div>
+        <div class="bento-stat">
+          <span class="mi fill" style="color:var(--primary);font-size:28px;margin-bottom:12px;">rocket_launch</span>
+          <div>
+            <p class="section-label" style="margin-bottom:2px;">Total Spent</p>
+            <p id="user-stat-spent" style="font-size:1.7rem;font-weight:900;letter-spacing:-.02em;">₦0.00</p>
+          </div>
+        </div>
+        <div class="bento-stat">
+          <span class="mi fill" style="color:var(--tertiary);font-size:28px;margin-bottom:12px;">receipt_long</span>
+          <div>
+            <p class="section-label" style="margin-bottom:2px;">Transactions</p>
+            <p id="user-stat-transactions" style="font-size:1.7rem;font-weight:900;letter-spacing:-.02em;">0</p>
+          </div>
+        </div>
+      </div>
+      <!-- Premium Services -->
+      <p class="section-label">Premium Services</p>
+      <div class="service-row" onclick="showTab('social_logins',null)">
+        <div class="service-row-inner">
+          <div style="display:flex;align-items:center;gap:14px;flex:1;">
+            <div class="service-icon" style="background:rgba(157,54,92,.12)"><span class="mi" style="color:var(--secondary);font-size:28px;">storefront</span></div>
+            <div><h4 style="font-weight:800;font-size:1rem;">Social Market</h4><p style="font-size:.78rem;color:var(--on-surface-variant);">Accounts and social assets</p></div>
+          </div>
+          <div class="service-chevron"><span class="mi">chevron_right</span></div>
+        </div>
+      </div>
+      <div class="service-row" onclick="showTab('virtual_numbers',null)">
+        <div class="service-row-inner">
+          <div style="display:flex;align-items:center;gap:14px;flex:1;">
+            <div class="service-icon" style="background:rgba(107,70,174,.12)"><span class="mi" style="color:var(--tertiary);font-size:28px;">vpn_key</span></div>
+            <div><h4 style="font-weight:800;font-size:1rem;">Virtual Numbers</h4><p style="font-size:.78rem;color:var(--on-surface-variant);">Global SMS verification</p></div>
+          </div>
+          <div class="service-chevron"><span class="mi">chevron_right</span></div>
+        </div>
+      </div>
+      <div class="service-row" onclick="showTab('boosting',null)">
+        <div class="service-row-inner">
+          <div style="display:flex;align-items:center;gap:14px;flex:1;">
+            <div class="service-icon" style="background:rgba(185,0,53,.1)"><span class="mi fill" style="color:var(--primary);font-size:28px;">bolt</span></div>
+            <div><h4 style="font-weight:800;font-size:1rem;">Social Boosting</h4><p style="font-size:.78rem;color:var(--on-surface-variant);">Viral momentum tools</p></div>
+          </div>
+          <div class="service-chevron"><span class="mi">chevron_right</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL LOGINS -->
+    <section id="social_logins" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Social Account Market</h1><p style="color:var(--on-surface-variant);">Instant delivery after purchase.</p></div>
+      <input type="text" class="search-input" placeholder="🔍 Search categories..." oninput="filterCards('marketContainer',this.value)">
+      <div id="marketContainer"><p style="color:var(--on-surface-variant);">Loading market...</p></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Premium Tools</h1><p style="color:var(--on-surface-variant);">Purchase tools to unlock their download links.</p></div>
+      <input type="text" class="search-input" placeholder="🔍 Search tools..." oninput="filterCards('toolsContainer',this.value)">
+      <div id="toolsContainer" class="stats-grid"><p style="color:var(--on-surface-variant);">Loading...</p></div>
+    </section>
+
+    <!-- FORMAT -->
+    <section id="format" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Account Formats</h1><p style="color:var(--on-surface-variant);">Purchase templates and formats.</p></div>
+      <input type="text" class="search-input" placeholder="🔍 Search formats..." oninput="filterCards('formatsContainer',this.value)">
+      <div id="formatsContainer" class="stats-grid"><p style="color:var(--on-surface-variant);">Loading...</p></div>
+    </section>
+
+    <!-- PICTURES -->
+    <section id="pictures" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Working Pictures</h1><p style="color:var(--on-surface-variant);">Visual proof and account verification galleries.</p></div>
+      <div id="picturesContainer" class="gallery-grid"><p>Loading galleries...</p></div>
+    </section>
+
+    <!-- VIRTUAL NUMBERS -->
+    <section id="virtual_numbers" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Virtual Numbers</h1><p style="color:var(--on-surface-variant);">Buy a temp number, receive your OTP, done. Valid for 10 minutes.</p></div>
+      <div class="stat-card" style="margin-bottom:12px;">
+        <h3 style="margin-bottom:12px;font-size:.95rem;">📍 Step 1 — Select Country</h3>
+        <input type="text" id="vn-country-search" class="search-input" placeholder="🔍 Search country..." oninput="vnFilterCountries(this.value)" style="margin-bottom:10px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <select id="vn-country" style="flex:1;min-width:160px;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-low);color:var(--on-surface);font-family:inherit;font-size:.92rem;"><option>Loading countries…</option></select>
+          <button onclick="vnLoadServices()" class="btn-secondary" style="white-space:nowrap;">Load Services →</button>
+        </div>
+        <p id="vn-country-count" style="margin:6px 0 0;font-size:.78rem;color:var(--on-surface-variant);"></p>
+      </div>
+      <div class="stat-card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="font-size:.95rem;">📱 Step 2 — Pick a Service</h3>
+          <span id="vn-badge" style="display:none;font-size:.73rem;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+        </div>
+        <div id="vn-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;"><p style="color:var(--on-surface-variant);">Select a country first.</p></div>
+      </div>
+      <div id="vn-active-box" style="display:none;margin-bottom:12px;">
+        <div class="stat-card" style="border:2px solid var(--primary);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:1.3rem;">📞</span>
+            <h3 style="margin:0;font-size:.95rem;">Your Number is Ready!</h3>
+            <span id="vn-timer" style="margin-left:auto;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:20px;font-weight:700;font-size:.83rem;">10:00</span>
+          </div>
+          <div style="background:var(--surface-low);border:2px dashed var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <p style="margin:0;font-size:.72rem;color:var(--on-surface-variant);text-transform:uppercase;">Phone Number</p>
+              <p id="vn-number-display" style="margin:0;font-size:1.5rem;font-weight:800;letter-spacing:2px;font-family:monospace;">—</p>
+            </div>
+            <button onclick="vnCopyNumber()" class="btn-primary" style="padding:8px 16px;">📋 Copy</button>
+          </div>
+          <div id="vn-waiting" style="text-align:center;padding:18px;border-radius:12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);margin-bottom:12px;">
+            <p style="margin:0;font-size:1.3rem;">⏳</p>
+            <p style="margin:4px 0 0;font-weight:700;color:var(--tertiary);">Waiting for SMS…</p>
+            <p style="margin:2px 0 0;font-size:.78rem;color:var(--on-surface-variant);">Auto-checks every 5 seconds</p>
+          </div>
+          <div id="vn-received" style="display:none;text-align:center;padding:18px;border-radius:12px;background:rgba(16,185,129,.08);border:2px solid rgba(16,185,129,.3);margin-bottom:12px;">
+            <p style="margin:0;font-size:1.6rem;">✅</p>
+            <p style="margin:4px 0 8px;font-weight:700;color:#059669;">OTP Received!</p>
+            <p id="vn-otp" style="font-size:2rem;font-weight:800;letter-spacing:6px;font-family:monospace;margin:0 0 12px;">——</p>
+            <button onclick="vnCopyOTP()" style="background:#059669;color:white;border:none;padding:10px 24px;border-radius:12px;font-weight:700;cursor:pointer;">📋 Copy OTP</button>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button onclick="vnCheckSMS()" class="btn-secondary" style="flex:1;">🔄 Check Now</button>
+            <button onclick="vnCancel()" style="flex:1;background:#ef4444;color:white;border:none;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit;">❌ Cancel & Refund</button>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="font-size:.95rem;">🕒 My Numbers History</h3>
+          <button onclick="vnLoadMyNumbers()" style="background:none;border:1px solid var(--border);padding:5px 12px;border-radius:10px;cursor:pointer;color:var(--on-surface-variant);font-weight:600;font-size:.8rem;font-family:inherit;">Refresh</button>
+        </div>
+        <div id="vn-history"><p style="color:var(--on-surface-variant);text-align:center;padding:14px;">No numbers yet.</p></div>
+      </div>
+    </section>
+
+    <!-- BOOSTING -->
+    <section id="boosting" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">🚀 Social Boosting</h1><p style="color:var(--on-surface-variant);">Grow your social media with real engagement.</p></div>
+      <input type="text" class="search-input" placeholder="🔍 Filter services…" oninput="boostFilter(this.value)">
+      <div id="boost-api-balance" style="display:none;"></div>
+      <div id="boost-services-container">
+        <div style="text-align:center;padding:40px;color:var(--on-surface-variant);"><div style="font-size:2rem;margin-bottom:8px;">⏳</div><p>Loading services…</p></div>
+      </div>
+      <div id="boost-order-panel" style="display:none;">
+        <div class="boost-order-box">
+          <h3 style="margin-bottom:4px;">📝 Place Order</h3>
+          <p id="boost-selected-name" style="color:var(--on-surface-variant);font-size:.88rem;margin-bottom:16px;">—</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+            <div><label style="font-size:.78rem;font-weight:700;color:var(--on-surface-variant);display:block;margin-bottom:5px;">RATE (per 1000)</label><div id="boost-rate-display" style="font-size:1.2rem;font-weight:800;color:var(--primary);">₦0</div></div>
+            <div><label style="font-size:.78rem;font-weight:700;color:var(--on-surface-variant);display:block;margin-bottom:5px;">MIN / MAX</label><div id="boost-minmax-display" style="font-size:.9rem;font-weight:700;">— / —</div></div>
+          </div>
+          <div class="form-group"><label>Link / URL</label><input type="url" id="boost-link" placeholder="https://instagram.com/yourpage"></div>
+          <div class="form-group"><label>Quantity</label><input type="number" id="boost-qty" placeholder="e.g. 1000" min="1" oninput="boostCalcTotal()"></div>
+          <div style="background:var(--surface-low);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;color:var(--on-surface-variant);">Total Cost</span>
+            <span id="boost-total-amount" style="font-size:1.2rem;font-weight:800;color:var(--primary);">₦0.00</span>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button onclick="boostClearSelection()" class="btn-secondary" style="flex:1;">✕ Cancel</button>
+            <button onclick="boostPlaceOrder()" class="btn-primary" style="flex:2;" id="boost-place-btn">🚀 Place Order</button>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card" style="margin-top:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <h3 style="font-size:.95rem;">📋 My Boost Orders</h3>
+          <button onclick="boostLoadOrders()" style="background:none;border:1px solid var(--border);padding:5px 12px;border-radius:10px;cursor:pointer;color:var(--on-surface-variant);font-weight:600;font-size:.8rem;font-family:inherit;">Refresh</button>
+        </div>
+        <div id="boost-orders-list"><p style="color:var(--on-surface-variant);text-align:center;padding:14px;">No orders yet.</p></div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section id="transactions" class="tab-content">
+      <div style="margin-bottom:18px;"><h1 style="font-size:1.4rem;font-weight:800;">Transaction History</h1><p style="color:var(--on-surface-variant);">All your purchases and balance changes.</p></div>
+      <div class="stat-card">
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="text-align:left;border-bottom:2px solid var(--border);color:var(--on-surface-variant);">
+              <th style="padding:10px;">Date</th><th style="padding:10px;">Type</th><th style="padding:10px;">Amount</th><th style="padding:10px;">Description</th><th style="padding:10px;">Status</th>
+            </tr></thead>
+            <tbody id="transactionsTableBody"><tr><td colspan="5" style="text-align:center;padding:20px;">Loading transactions...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content-area -->
+</main>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bn-item active" id="bn-dashboard" onclick="showTab('dashboard',null);setBottomNav('bn-dashboard')"><span class="mi fill">dashboard</span><span class="label">Home</span></button>
+    <button class="bn-item" id="bn-social_logins" onclick="showTab('social_logins',null);setBottomNav('bn-social_logins')"><span class="mi">storefront</span><span class="label">Market</span></button>
+    <button class="bn-item" id="bn-virtual_numbers" onclick="showTab('virtual_numbers',null);setBottomNav('bn-virtual_numbers')"><span class="mi">vpn_key</span><span class="label">Numbers</span></button>
+    <button class="bn-item" id="bn-boosting" onclick="showTab('boosting',null);setBottomNav('bn-boosting')"><span class="mi fill">bolt</span><span class="label">Boost</span></button>
+    <button class="bn-item" id="bn-transactions" onclick="showTab('transactions',null);setBottomNav('bn-transactions')"><span class="mi">receipt_long</span><span class="label">History</span></button>
+  </div>
+</nav>
+
+<!-- TOPUP PANEL -->
+<div id="topupPanel" class="topup-panel">
+  <div class="topup-panel-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+      <h2 style="margin:0;font-size:1.3rem;font-weight:800;">💰 Top Up Balance</h2>
+      <button onclick="closeTopupPanel()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--on-surface-variant);">×</button>
+    </div>
+    <p style="color:var(--on-surface-variant);font-size:.88rem;margin-bottom:16px;">Add funds to purchase tools, formats, and accounts.</p>
+    <div class="form-group"><label>Email (For Receipt)</label><input type="email" id="paymentEmail" placeholder="yourname@example.com"></div>
+    <div class="form-group"><label>Amount (NGN)</label><input type="number" id="topupAmount" placeholder="Enter amount" min="100" step="100" value="5000"></div>
+    <div style="background:var(--surface-low);border-left:4px solid var(--tertiary);padding:14px;border-radius:10px;margin-bottom:16px;">
+      <p style="margin:0 0 10px;font-weight:600;font-size:.88rem;">💡 Quick Options:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="setTopupAmount(5000)" class="quick-amount">₦5,000</button>
+        <button onclick="setTopupAmount(10000)" class="quick-amount">₦10,000</button>
+        <button onclick="setTopupAmount(20000)" class="quick-amount">₦20,000</button>
+        <button onclick="setTopupAmount(50000)" class="quick-amount">₦50,000</button>
+      </div>
+    </div>
+    <button onclick="proceedToKorapay()" class="btn-primary" style="width:100%;padding:14px;font-size:1rem;border-radius:14px;margin-bottom:8px;">Pay with Korapay →</button>
+    <button onclick="closeTopupPanel()" class="btn-secondary" style="width:100%;padding:11px;border-radius:14px;">Cancel</button>
+    <div style="margin-top:14px;padding:12px;background:#fffbeb;border-radius:10px;">
+      <p style="margin:0;color:#92400e;font-size:.82rem;"><strong>Note:</strong> Balance updates immediately after successful payment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENT MODAL -->
+<div id="announcementModal" class="modal">
+  <div class="modal-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="margin:0;">📢 Announcement</h2>
+      <button onclick="closeAnnouncement()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--on-surface-variant);">×</button>
+    </div>
+    <div id="announcementContent" style="padding:16px;background:var(--surface-low);border-radius:14px;margin-bottom:16px;"><p style="margin:0;line-height:1.6;"></p></div>
+    <button onclick="closeAnnouncement()" class="btn-primary" style="width:100%;">Got it!</button>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<div id="confirmModal">
+  <div class="cm-box">
+    <div class="cm-icon" id="cm-icon">🛒</div>
+    <h3 id="cm-title">Confirm</h3>
+    <p id="cm-message">Are you sure?</p>
+    <div class="cm-btns">
+      <button class="cm-cancel" onclick="closeConfirmModal()">Cancel</button>
+      <button class="cm-confirm-btn" id="cm-confirm-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="purchaseModal">
+  <div class="pm-box">
+    <div class="pm-header">
+      <div class="pm-header-left"><span class="pm-emoji">🔑</span><h2 id="pm-title" style="font-size:1.05rem;">Your Logins</h2></div>
+      <button class="pm-close" onclick="closePurchaseModal()">✕</button>
+    </div>
+    <div class="pm-summary" id="pm-summary"></div>
+    <div class="pm-accounts-label">Account Details</div>
+    <div id="pm-accounts"></div>
+    <div class="pm-footer">
+      <button class="pm-copy-all" onclick="pmCopyAll()">📋 Copy All</button>
+      <button class="pm-done" onclick="closePurchaseModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<a href="https://chat.whatsapp.com/IAPGIVvKpZE6j228GhPfIE" target="_blank" class="whatsapp-btn" title="Chat on WhatsApp">💬</a>
+
+<script>
+// ═══════════════════════════════════════════════
+// CORE NAV
+// ═══════════════════════════════════════════════
+let CURRENT_USER = {};
+
+function showTab(tabId, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (el) {
+        el.classList.add('active');
+    } else {
+        document.querySelectorAll('.nav-link').forEach(l => {
+            if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + tabId + "'")) l.classList.add('active');
+        });
+    }
+    if (tabId === 'tools')           loadTools();
+    if (tabId === 'format')          loadFormats();
+    if (tabId === 'pictures')        loadPictures();
+    if (tabId === 'transactions')    loadTransactions();
+    if (tabId === 'social_logins')   loadSocialMarket();
+    if (tabId === 'virtual_numbers') loadVirtualNumbers();
+    if (tabId === 'boosting')        boostInit();
+    if (window.innerWidth <= 768)    closeSidebar();
+    history.replaceState(null, '', '#' + tabId);
+}
+
+function setBottomNav(activeId) {
+    document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
+    const el = document.getElementById(activeId);
+    if (el) el.classList.add('active');
+}
+
+function toggleSidebar() {
+    const aside = document.getElementById('sidebar'), overlay = document.getElementById('sidebarOverlay');
+    const open = aside.classList.contains('open');
+    aside.classList.toggle('open'); overlay.classList.toggle('active');
+    document.body.style.overflow = open ? '' : 'hidden';
+}
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    const dark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeToggle').textContent = dark ? '🌙' : '☀️';
+});
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg, type='info', duration=4000) {
+    const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+    const c=document.getElementById('toast-container'), t=document.createElement('div');
+    t.className=`toast ${type}`;
+    t.innerHTML=`<span>${icons[type]||'ℹ️'}</span><span style="flex:1">${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+    c.appendChild(t);
+    setTimeout(()=>{t.style.animation='toastOut .3s ease forwards';setTimeout(()=>t.remove(),300);},duration);
+}
+
+// ═══════════════════════════════════════════════
+// CONFIRM / PURCHASE MODALS
+// ═══════════════════════════════════════════════
+function showConfirm(title,message,icon,onConfirm){
+    document.getElementById('cm-icon').textContent=icon||'🛒';
+    document.getElementById('cm-title').textContent=title;
+    document.getElementById('cm-message').textContent=message;
+    document.getElementById('cm-confirm-btn').onclick=()=>{closeConfirmModal();onConfirm();};
+    document.getElementById('confirmModal').classList.add('active');
+}
+function closeConfirmModal(){document.getElementById('confirmModal').classList.remove('active');}
+
+let _pmAccounts=[],_pmDoRefresh=false;
+function showPurchaseModal(title,accounts,qty,price,doRefresh){
+    _pmAccounts=Array.isArray(accounts)?accounts:[String(accounts)];
+    _pmDoRefresh=!!doRefresh;
+    document.getElementById('pm-title').textContent=title||'Your Logins';
+    document.getElementById('pm-summary').innerHTML=`
+        <div class="pm-summary-item"><small>Item</small><strong>${title}</strong></div>
+        <div class="pm-summary-item"><small>Qty</small><strong>${_pmAccounts.length}</strong></div>
+        <div class="pm-summary-item"><small>Total</small><strong>${price}</strong></div>`;
+    document.getElementById('pm-accounts').innerHTML=_pmAccounts.map((acc,i)=>`
+        <div class="pm-account-row"><span id="pm-acc-${i}">${acc}</span><button class="pm-copy-btn" onclick="pmCopyOne(${i},this)">📋 Copy</button></div>`).join('');
+    document.getElementById('purchaseModal').classList.add('active');
+}
+function closePurchaseModal(){
+    document.getElementById('purchaseModal').classList.remove('active');
+    if(_pmDoRefresh){loadSocialMarket();loadUserData();}
+}
+function pmCopyOne(i,btn){
+    const text=document.getElementById(`pm-acc-${i}`)?.textContent||'';
+    navigator.clipboard.writeText(text).then(()=>{btn.textContent='✅ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},1800);}).catch(()=>prompt('Copy:',text));
+}
+function pmCopyAll(){
+    const text=_pmAccounts.join('\n');
+    navigator.clipboard.writeText(text).then(()=>{
+        const btn=document.querySelector('.pm-copy-all');
+        if(btn){btn.textContent='✅ All Copied!';btn.style.background='#10b981';}
+        showToast(`Copied ${_pmAccounts.length} login(s)!`,'success');
+        setTimeout(()=>{if(btn){btn.textContent='📋 Copy All';btn.style.background='';}},2000);
+    }).catch(()=>prompt('Copy all:',text));
+}
+
+// ═══════════════════════════════════════════════
+// USER DATA
+// ═══════════════════════════════════════════════
+async function loadUserData(){
+    try{
+        const res=await fetch('API/check_session.php'),text=await res.text(),data=JSON.parse(text);
+        if(!data.logged_in){window.location.href='login.html';return;}
+        CURRENT_USER=data;
+        const name=data.username||'User';
+        document.getElementById('topUserName').textContent=name;
+        document.getElementById('userNameGreeting').textContent=name;
+        document.getElementById('avatarInitials').textContent=name.charAt(0).toUpperCase();
+        document.getElementById('topBalance').textContent='₦'+parseFloat(data.balance).toFixed(2);
+        document.getElementById('user-stat-balance').textContent='₦'+parseFloat(data.balance).toFixed(2);
+        document.getElementById('user-stat-transactions').textContent=data.total_transactions||0;
+        document.getElementById('user-stat-spent').textContent='₦'+parseFloat(data.total_spent||0).toFixed(2);
+    }catch(e){console.error('Session error:',e);}
+}
+
+// ═══════════════════════════════════════════════
+// ANNOUNCEMENTS
+// ═══════════════════════════════════════════════
+async function checkGlobalAnnouncements(){
+    try{
+        const res=await fetch('API/announcements.php?action=get'),result=await res.json();
+        if(result.success&&result.data&&result.data.message){
+            const msg=result.data.message;
+            document.getElementById('announce-text').textContent='📢 '+msg;
+            document.getElementById('announce-banner').style.display='';
+            const lastSeen=localStorage.getItem('lastAnnouncementSeen'),today=new Date().toDateString();
+            if(lastSeen!==today){
+                document.getElementById('announcementContent').querySelector('p').textContent=msg;
+                document.getElementById('announcementModal').classList.add('active');
+                localStorage.setItem('lastAnnouncementSeen',today);
+            }
+        }
+    }catch(e){console.error('Announcements error:',e);}
+}
+function closeAnnouncement(){document.getElementById('announcementModal').classList.remove('active');}
+
+// ═══════════════════════════════════════════════
+// TOOLS
+// ═══════════════════════════════════════════════
+async function loadTools(){
+    const c=document.getElementById('toolsContainer');c.innerHTML='<p>Loading tools...</p>';
+    try{
+        const res=await fetch('API/tools.php?action=list'),result=await res.json();
+        if(result.success&&result.data.length>0){
+            c.innerHTML=result.data.map(tool=>`
+                <div class="stat-card" style="display:flex;flex-direction:column;justify-content:space-between;" data-search="${tool.name.toLowerCase()}">
+                    <div><h3 style="margin-bottom:8px;">${tool.name}</h3><p style="font-size:.83rem;color:var(--on-surface-variant);">Premium automation tool.</p></div>
+                    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:13px;">
+                        ${tool.is_purchased==1
+                            ?`<span style="color:var(--success);font-weight:700;display:block;margin-bottom:8px;">✅ Owned</span>
+                               <a href="${tool.download_link}" target="_blank" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Download</a>`
+                            :`<span style="font-size:1.1rem;font-weight:800;display:block;margin-bottom:8px;">₦${parseFloat(tool.price).toFixed(2)}</span>
+                               <button onclick="buyTool(${tool.id},${tool.price})" class="btn-secondary" style="width:100%;">Buy Now</button>`}
+                    </div>
+                </div>`).join('');
+        }else{c.innerHTML='<p style="color:var(--on-surface-variant);padding:20px;text-align:center;">No tools available.</p>';}
+    }catch(e){c.innerHTML='<p style="color:red;">Failed to load tools.</p>';}
+}
+async function buyTool(toolId,price){
+    if(!confirm(`Purchase this tool for ₦${parseFloat(price).toFixed(2)}?`))return;
+    try{
+        const fd=new FormData();fd.append('id',toolId);
+        const res=await fetch('API/tools_purchase_handler.php',{method:'POST',body:fd}),result=await res.json();
+        if(result.success){if(result.link)showLinkModal('Tool purchased!',result.link);else showToast('✅ Tool purchased!','success');loadTools();loadUserData();loadTransactions();}
+        else{showToast('❌ '+(result.message||'Purchase failed.'),'error');}
+    }catch(e){showToast('❌ Error: '+e.message,'error');}
+}
+
+// ═══════════════════════════════════════════════
+// FORMATS
+// ═══════════════════════════════════════════════
+async function loadFormats(){
+    const c=document.getElementById('formatsContainer');c.innerHTML='<p>Loading formats...</p>';
+    try{
+        const res=await fetch('API/formats.php?action=list'),result=await res.json();
+        if(result.success&&result.data.length>0){
+            c.innerHTML=result.data.map(format=>`
+                <div class="stat-card" style="display:flex;flex-direction:column;justify-content:space-between;" data-search="${format.name.toLowerCase()}">
+                    <div><h3 style="margin-bottom:8px;">${format.name}</h3><p style="font-size:.83rem;color:var(--on-surface-variant);max-height:55px;overflow:hidden;">${(format.template||'').substring(0,90)}...</p></div>
+                    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:13px;">
+                        ${format.is_purchased==1
+                            ?`<span style="color:var(--success);font-weight:700;display:block;margin-bottom:8px;">✅ Owned</span>
+                               <button onclick="viewFormat('${format.name.replace(/'/g,"\\'")}','${(format.template||'').replace(/'/g,"\\'")}','${format.price}')" class="btn-primary" style="width:100%;">View Format</button>`
+                            :`<span style="font-size:1.1rem;font-weight:800;display:block;margin-bottom:8px;">₦${parseFloat(format.price).toFixed(2)}</span>
+                               <button onclick="buyFormat(${format.id},${format.price})" class="btn-secondary" style="width:100%;">Buy Now</button>`}
+                    </div>
+                </div>`).join('');
+        }else{c.innerHTML='<p style="color:var(--on-surface-variant);padding:20px;text-align:center;">No formats available.</p>';}
+    }catch(e){c.innerHTML='<p style="color:red;">Failed to load formats.</p>';}
+}
+async function buyFormat(formatId,price){
+    if(!confirm(`Purchase this format for ₦${parseFloat(price).toFixed(2)}?`))return;
+    try{
+        const fd=new FormData();fd.append('id',formatId);
+        const res=await fetch('API/formats_purchase_handler.php',{method:'POST',body:fd}),result=await res.json();
+        if(result.success){showToast('✅ Format purchased!','success');loadFormats();loadUserData();}
+        else{showToast('❌ '+(result.message||'Purchase failed.'),'error');}
+    }catch(e){showToast('❌ Error: '+e.message,'error');}
+}
+function viewFormat(name,template,price){alert(`Format: ${name}\n\nTemplate:\n${template}\n\nPrice: ₦${price}`);}
+
+// ═══════════════════════════════════════════════
+// PICTURES
+// ═══════════════════════════════════════════════
+async function loadPictures(){
+    const c=document.getElementById('picturesContainer');c.innerHTML='<p>Loading galleries...</p>';
+    try{
+        const res=await fetch('API/pictures.php?action=list'),result=await res.json();
+        if(result.success&&result.data.length>0){
+            c.innerHTML=result.data.map(gallery=>`
+                <div class="gallery-card">
+                    <div style="position:relative;">
+                        <img src="uploads/gallery/${(gallery.images||[])[0]}" alt="Preview" class="gallery-preview">
+                        <div style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);color:white;padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:600;">📷 ${(gallery.images||[]).length} photos</div>
+                    </div>
+                    <div style="padding:16px;">
+                        <h3 style="margin-bottom:8px;">${gallery.title}</h3>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+                            ${gallery.is_purchased==1
+                                ?`<span style="color:var(--success);font-weight:700;">✅ Owned</span>
+                                   ${gallery.link?`<a href="${gallery.link}" target="_blank" class="btn-primary" style="text-decoration:none;">🔗 Download</a>`:`<button onclick="viewGallery(${gallery.id})" class="btn-primary">View All</button>`}`
+                                :`<span style="font-size:1.1rem;font-weight:800;">₦${parseFloat(gallery.price).toFixed(2)}</span>
+                                   <button onclick="buyGallery(${gallery.id},${gallery.price})" class="btn-secondary">Buy Now</button>`}
+                        </div>
+                    </div>
+                </div>`).join('');
+        }else{c.innerHTML='<p style="color:var(--on-surface-variant);padding:20px;text-align:center;">No galleries available.</p>';}
+    }catch(e){c.innerHTML='<p style="color:red;">Failed to load galleries.</p>';}
+}
+async function buyGallery(galleryId,price){
+    if(!confirm(`Purchase this gallery for ₦${parseFloat(price).toFixed(2)}?`))return;
+    try{
+        const fd=new FormData();fd.append('id',galleryId);
+        const res=await fetch('API/pictures_purchase_handler.php',{method:'POST',body:fd}),result=await res.json();
+        if(result.success){if(result.link)showLinkModal('Gallery purchased!',result.link);else showToast('✅ Gallery purchased!','success');loadPictures();loadUserData();}
+        else{showToast('❌ '+(result.message||'Purchase failed.'),'error');}
+    }catch(e){showToast('❌ Error: '+e.message,'error');}
+}
+function viewGallery(id){alert('Gallery viewer coming soon!');}
+
+// ═══════════════════════════════════════════════
+// TRANSACTIONS
+// ═══════════════════════════════════════════════
+const _trxCache={};
+async function loadTransactions(){
+    const tbody=document.getElementById('transactionsTableBody');
+    tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;">Loading...</td></tr>';
+    try{
+        const res=await fetch('API/transactions.php?action=list'),result=await res.json();
+        if(result.success&&result.data.length>0){
+            tbody.innerHTML=result.data.map((trx,idx)=>{
+                const logins=parseLoginsFromDescription(trx.description);
+                const hasLogins=logins.length>0&&!(logins.length===1&&logins[0]===(trx.description||'').trim());
+                _trxCache[idx]={logins,title:trx.description||'Purchase',amount:trx.amount};
+                const typeBg=trx.type==='topup'?'#dcfce7':'#eff6ff',typeColor=trx.type==='topup'?'#166534':'#1e40af';
+                let actionCell;
+                if(trx.link){actionCell=`<button onclick="copyLink('${trx.link}')" style="background:var(--primary);color:white;border:none;padding:5px 11px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;">📋 Copy Link</button>`;}
+                else if(trx.type!=='topup'&&hasLogins){actionCell=`<button onclick="viewTrxLogins(${idx})" style="background:var(--tertiary);color:white;border:none;padding:5px 11px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;white-space:nowrap;">🔑 View & Copy</button>`;}
+                else{actionCell=`<span style="color:var(--success);font-weight:600;">● ${trx.status||'done'}</span>`;}
+                return `<tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:10px;font-size:.82rem;color:var(--on-surface-variant);">${trx.created_at}</td>
+                    <td style="padding:10px;"><span style="padding:3px 8px;border-radius:8px;font-size:.72rem;font-weight:700;text-transform:uppercase;background:${typeBg};color:${typeColor};">${trx.type}</span></td>
+                    <td style="padding:10px;font-weight:700;color:${trx.type==='topup'?'var(--success)':'var(--primary)'};">${trx.type==='topup'?'+':'-'}₦${parseFloat(trx.amount).toFixed(2)}</td>
+                    <td style="padding:10px;font-size:.88rem;">${trx.description||'—'}</td>
+                    <td style="padding:10px;">${actionCell}</td>
+                </tr>`;
+            }).join('');
+        }else{tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--on-surface-variant);">No transactions yet.</td></tr>';}
+    }catch(e){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:red;padding:20px;">Failed to load.</td></tr>';}
+}
+function viewTrxLogins(idx){const d=_trxCache[idx];if(!d)return;showPurchaseModal(d.title,d.logins,d.logins.length,'₦'+parseFloat(d.amount).toFixed(2),false);}
+function parseLoginsFromDescription(desc){
+    if(!desc)return[];
+    const lines=desc.split(/\n|;/).map(l=>l.trim()).filter(l=>l.length>0&&!l.toLowerCase().includes('success')&&!l.toLowerCase().includes('logins saved')&&!l.toLowerCase().includes('purchased'));
+    return lines.length>0?lines:[desc.trim()];
+}
+function copyLink(link){navigator.clipboard.writeText(link).then(()=>showToast('Link copied!','success')).catch(()=>prompt('Copy:',link));}
+
+// ═══════════════════════════════════════════════
+// SOCIAL MARKET
+// ═══════════════════════════════════════════════
+async function loadSocialMarket(){
+    const container=document.getElementById('marketContainer');
+    if(!container)return;
+    const LOGO_RULES=[
+        {words:['facebook','fb'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.883v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>`},
+        {words:['tiktok','tik tok','tik-tok'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 100 12.68 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>`},
+        {words:['twitter','x account','x.com','tweet'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`},
+        {words:['instagram'],svg:`<svg width="26" height="26" viewBox="0 0 24 24"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="50%" stop-color="#fd5949"/><stop offset="68%" stop-color="#d6249f"/><stop offset="100%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>`},
+        {words:['gmail','google mail','google account'],svg:`<svg width="26" height="26" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>`},
+        {words:['snapchat'],svg:`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFC00"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="#000">👻</text></svg>`},
+        {words:['reddit'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#FF4500"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701z"/></svg>`},
+        {words:['vpn'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#6366F1"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>`},
+        {words:['dating'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#FD297B"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>`},
+        {words:['netflix','hulu','disney','spotify','streaming','prime video'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#E50914"><path d="M5 3l14 9-14 9V3z"/></svg>`},
+        {words:['texting','text app','sms','messaging'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#25D366"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>`},
+        {words:['pia s5','pia proxy','pia'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14l-3-3 1.41-1.41L11 12.17l4.59-4.58L17 9l-6 6z"/></svg>`},
+        {words:['9proxy','9 proxy'],svg:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#0EA5E9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>`},
+    ];
+    const DEFAULT_SVG=`<svg width="26" height="26" viewBox="0 0 24 24" fill="#94A3B8"><circle cx="12" cy="12" r="10"/></svg>`;
+    function getLogoForCategory(catName){const lower=catName.toLowerCase();for(const rule of LOGO_RULES){if(rule.words.some(w=>lower.includes(w)))return rule.svg;}return DEFAULT_SVG;}
+    try{
+        const res=await fetch('API/acct_market_api.php?action=get_market'),result=await res.json();
+        if(!result.success){container.innerHTML='<p style="color:red;">Failed to load market.</p>';return;}
+        const allItems=result.data;
+        const categoryMap=new Map();
+        allItems.forEach(item=>{const cat=item.category_name||'Other';if(!categoryMap.has(cat))categoryMap.set(cat,[]);categoryMap.get(cat).push(item);});
+        const sortedCats=[...categoryMap.keys()].sort();
+        if(sortedCats.length===0){container.innerHTML='<p style="color:var(--on-surface-variant);text-align:center;padding:32px;">No products available right now.</p>';return;}
+        let html='';
+        sortedCats.forEach(catName=>{
+            const items=categoryMap.get(catName),logo=getLogoForCategory(catName),inStock=items.filter(i=>i.stock>0).length;
+            html+=`<div class="social-category-section" style="margin-bottom:28px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid var(--border);">
+                    <div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${logo}</div>
+                    <h2 style="font-size:1.02rem;font-weight:800;margin:0;">${catName}</h2>
+                    <span style="margin-left:auto;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;background:${inStock>0?'rgba(5,150,105,.12)':'rgba(239,68,68,.1)'};color:${inStock>0?'#059669':'#DC2626'};">
+                        ${inStock>0?items.length+' listing'+(items.length>1?'s':''):'Out of Stock'}</span>
+                </div>
+                <div class="stats-grid" style="margin-top:0;">`;
+            items.forEach(item=>{
+                html+=`<div class="stat-card" data-search="${item.title.toLowerCase()} ${catName.toLowerCase()}">
+                    <h3 style="margin-bottom:5px;font-size:.93rem;">${item.title}</h3>
+                    <p style="font-size:1.1rem;font-weight:800;margin:8px 0;color:var(--primary);">₦${parseFloat(item.price).toFixed(2)} <small style="font-size:.68rem;color:var(--on-surface-variant);font-weight:600;">/ account</small></p>
+                    <div style="padding:6px 10px;border-radius:8px;background:${item.stock>0?'#dcfce7':'#fee2e2'};margin-bottom:12px;">
+                        <span style="color:${item.stock>0?'#166534':'#991b1b'};font-weight:700;font-size:.82rem;">${item.stock>0?'✅ Stock: '+item.stock+' available':'❌ OUT OF STOCK'}</span>
+                    </div>
+                    ${item.stock>0?`<div style="display:flex;gap:8px;"><input type="number" id="qty_${item.id}" value="1" min="1" max="${item.stock}" style="width:62px;padding:7px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface-low);color:var(--on-surface);"><button onclick="buySocial(${item.id})" class="btn-primary" style="flex:1;">Buy Now</button></div>`
+                    :'<button class="btn-secondary" disabled style="width:100%;opacity:.5;">Unavailable</button>'}</div>`;
+            });
+            html+=`</div></div>`;
+        });
+        container.innerHTML=html;
+    }catch(e){container.innerHTML='<p style="color:red;">Failed to load market.</p>';console.error(e);}
+}
+
+async function buySocial(catId){
+    const qtyEl=document.getElementById(`qty_${catId}`),qty=qtyEl?parseInt(qtyEl.value)||1:1;
+    const card=qtyEl?qtyEl.closest('.stat-card'):null,title=card?.querySelector('h3')?.textContent?.trim()||'Account';
+    const priceText=card?.querySelector('p')?.textContent?.trim()?.split(' ')[0]||'—';
+    showConfirm('Confirm Purchase',`Buy ${qty} × ${title}? Balance will be deducted.`,'🛒',async()=>{
+        showToast('Processing…','info',2500);
+        const fd=new FormData();fd.append('action','buy');fd.append('category_id',catId);fd.append('quantity',qty);
+        try{
+            const res=await fetch('API/acct_market_api.php',{method:'POST',body:fd}),result=await res.json();
+            if(result.success){
+                try{const tr=await fetch('API/transactions.php?action=list'),tj=await tr.json();
+                    if(tj.success&&tj.data.length>0){const logins=parseLoginsFromDescription(tj.data[0].description);showPurchaseModal(title,logins,qty,priceText,true);loadTransactions();return;}
+                }catch(e){}
+                showToast(result.message||'Purchase successful!','success');loadSocialMarket();loadUserData();
+            }else{showToast(result.message||'Purchase failed. Check balance.','error');}
+        }catch(e){showToast('Something went wrong.','error');}
+    });
+}
+
+// ═══════════════════════════════════════════════
+// FILTER CARDS
+// ═══════════════════════════════════════════════
+function filterCards(containerId,query){
+    const container=document.getElementById(containerId);if(!container)return;
+    const q=query.toLowerCase().trim();
+    const sections=container.querySelectorAll('.social-category-section');
+    if(sections.length>0){
+        sections.forEach(section=>{
+            const cards=section.querySelectorAll('[data-search]');
+            if(!cards.length){const ht=section.querySelector('h2')?.textContent.toLowerCase()||'';section.style.display=(!q||ht.includes(q))?'':'none';return;}
+            let vis=0;
+            cards.forEach(card=>{const m=!q||card.getAttribute('data-search').toLowerCase().includes(q);card.style.display=m?'':'none';if(m)vis++;});
+            section.style.display=(vis>0||!q)?'':'none';
+        });return;
+    }
+    const cards=container.querySelectorAll('[data-search]');let vis=0;
+    cards.forEach(card=>{const m=!q||card.getAttribute('data-search').toLowerCase().includes(q);card.style.display=m?'':'none';if(m)vis++;});
+    let nr=container.querySelector('.no-results-msg');
+    if(vis===0&&q){if(!nr){nr=document.createElement('p');nr.className='no-results-msg';nr.style.cssText='text-align:center;color:var(--on-surface-variant);padding:28px;grid-column:1/-1;';container.appendChild(nr);}nr.textContent=`No results for "${query}"`;}
+    else if(nr)nr.remove();
+}
+
+// ═══════════════════════════════════════════════
+// LINK MODAL
+// ═══════════════════════════════════════════════
+function showLinkModal(message,link){
+    const ex=document.getElementById('linkSuccessModal');if(ex)ex.remove();
+    const modal=document.createElement('div');modal.id='linkSuccessModal';
+    modal.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
+    modal.innerHTML=`<div style="background:var(--card-bg);border-radius:24px;padding:32px;max-width:460px;width:90%;box-shadow:0 25px 50px rgba(0,0,0,.3);text-align:center;">
+        <div style="font-size:2.8rem;margin-bottom:12px;">✅</div>
+        <h2 style="margin-bottom:8px;">${message}</h2>
+        <p style="color:var(--on-surface-variant);margin-bottom:16px;">Copy your link and save it. You can also find it in Transactions.</p>
+        <div style="background:var(--surface-low);border:1px solid var(--border);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+            <span style="flex:1;font-size:.83rem;color:var(--on-surface);word-break:break-all;text-align:left;">${link}</span>
+            <button onclick="navigator.clipboard.writeText('${link}').then(()=>showToast('Copied!','success'))" style="background:var(--primary);color:white;border:none;padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:700;white-space:nowrap;">📋 Copy</button>
+        </div>
+        <button onclick="document.getElementById('linkSuccessModal').remove()" style="background:var(--primary);color:white;border:none;padding:11px 28px;border-radius:12px;cursor:pointer;font-weight:700;font-size:.95rem;">Close</button>
+    </div>`;
+    document.body.appendChild(modal);
+}
+
+// ═══════════════════════════════════════════════
+// KORAPAY TOPUP
+// ═══════════════════════════════════════════════
+const KORAPAY_PUBLIC_KEY='pk_live_hQgd1iZSLqqZWa7fdWR63qjxBVprH6G6qcH5vpAu';
+function openTopupPanel(){document.getElementById('topupPanel').classList.add('active');}
+function closeTopupPanel(){document.getElementById('topupPanel').classList.remove('active');}
+function setTopupAmount(a){document.getElementById('topupAmount').value=a;}
+
+function proceedToKorapay(){
+    const amount=parseFloat(document.getElementById('topupAmount').value);
+    if(!amount||amount<100){showToast('Minimum amount is ₦100','error');return;}
+    if(!CURRENT_USER.id){showToast('User not loaded. Refresh page.','error');return;}
+    if(typeof window.Korapay==='undefined'){showToast('Payment system failed to load. Check your internet and refresh.','error',6000);return;}
+    const reference='topup_'+CURRENT_USER.id+'_'+Date.now();
+    const email=CURRENT_USER.email||document.getElementById('paymentEmail').value||'user@example.com';
+    closeTopupPanel();
+    let _paymentSucceeded=false;
+    window.Korapay.initialize({
+        key:KORAPAY_PUBLIC_KEY,reference,amount,currency:'NGN',
+        customer:{name:CURRENT_USER.username||'User',email},
+        narration:'Majorlogs - Wallet Top Up',
+        onSuccess:(data)=>{_paymentSucceeded=true;showToast('✅ Payment received! Verifying…','success',3000);verifyKorapayPayment((data&&data.reference)||reference,amount);},
+        onFailed:(data)=>{_paymentSucceeded=false;showToast('❌ Payment failed. Please try again.','error');console.error('Korapay failed:',data);},
+        onClose:()=>{if(!_paymentSucceeded)showToast('Payment window closed.','info',2500);}
+    });
+}
+
+async function verifyKorapayPayment(reference,amount){
+    try{
+        const res=await fetch('API/verify_korapay_payment.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reference,amount:parseFloat(amount)})});
+        const result=await res.json();
+        if(result.success)showToast(`✅ ₦${parseFloat(amount).toLocaleString()} added to your balance!`,'success',6000);
+        else showToast(result.message||'Payment recorded. Balance updates shortly.','info',6000);
+    }catch(e){showToast('Payment successful! Balance updates shortly. Ref: '+reference,'info',8000);}
+    loadUserData();loadTransactions();
+}
+
+// ═══════════════════════════════════════════════
+// VIRTUAL NUMBERS
+// ═══════════════════════════════════════════════
+const VN={recordId:0,externalId:'',number:'',otp:'',poll:null,clock:null,secs:0};
+async function loadVirtualNumbers(){await vnLoadCountries();vnLoadMyNumbers();}
+const VN_ALL_COUNTRIES=[
+    {id:0,name:'Russia'},{id:1,name:'Ukraine'},{id:2,name:'Kazakstan'},{id:3,name:'China'},
+    {id:4,name:'Philippines'},{id:5,name:'Myanmar'},{id:6,name:'Indonesia'},{id:7,name:'Malaysia'},
+    {id:8,name:'Kenya'},{id:11,name:'Kyrgyzstan'},{id:13,name:'Israel'},{id:14,name:'Hong Kong'},
+    {id:15,name:'Poland'},{id:16,name:'United Kingdom'},{id:19,name:'Nigeria'},{id:21,name:'Egypt'},
+    {id:23,name:'Ireland'},{id:24,name:'Cambodia'},{id:25,name:'Lao Peoples'},{id:26,name:'Haiti'},
+    {id:29,name:'Serbia'},{id:31,name:'South Africa'},{id:32,name:'Romania'},{id:33,name:'Colombia'},
+    {id:34,name:'Estonia'},{id:36,name:'Canada'},{id:37,name:'Morocco'},{id:38,name:'Ghana'},
+    {id:39,name:'Argentina'},{id:40,name:'Uzbekistan'},{id:41,name:'Cameroon'},{id:43,name:'Germany'},
+    {id:44,name:'Lithuania'},{id:45,name:'Croatia'},{id:46,name:'Sweden'},{id:47,name:'Iraq'},
+    {id:48,name:'Netherlands'},{id:49,name:'Latvia'},{id:50,name:'Austria'},{id:51,name:'Belarus'},
+    {id:52,name:'Thailand'},{id:54,name:'Mexico'},{id:56,name:'Spain'},{id:59,name:'Slovenia'},
+    {id:60,name:'Bangladesh'},{id:61,name:'Senegal'},{id:63,name:'Czech Republic'},{id:64,name:'Sri Lanka'},
+    {id:65,name:'Peru'},{id:66,name:'Pakistan'},{id:67,name:'New Zealand'},{id:70,name:'Venezuela'},
+    {id:73,name:'Brazil'},{id:77,name:'Cyprus'},{id:78,name:'France'},{id:82,name:'Belgium'},
+    {id:83,name:'Bulgaria'},{id:84,name:'Hungary'},{id:85,name:'Moldova'},{id:86,name:'Italy'},
+    {id:87,name:'Paraguay'},{id:92,name:'Bolivia'},{id:94,name:'Guatemala'},{id:95,name:'United Arab Emirates'},
+    {id:108,name:'Bosnia And Herzegovina'},{id:109,name:'Dominican Republic'},{id:117,name:'Portugal'},
+    {id:128,name:'Georgia'},{id:129,name:'Greece'},{id:141,name:'Slovakia'},{id:143,name:'Tajikistan'},
+    {id:148,name:'Armenia'},{id:151,name:'Chile'},{id:163,name:'Finland'},{id:171,name:'Montenegro'},
+    {id:172,name:'Denmark'},{id:173,name:'Switzerland'},{id:174,name:'Norway'},{id:175,name:'Australia'},
+    {id:182,name:'Japan'},{id:183,name:'Macedonia'},{id:187,name:'United States'},{id:196,name:'Singapore'},
+    {id:199,name:'Malta'},{id:201,name:'Gibraltar'},{id:1002,name:'Korea'}
+];
+let _vnCountriesAll=[];
+async function vnLoadCountries(){
+    try{const r=await fetch('API/virtual_numbers.php?action=get-countries'),j=await r.json();
+        _vnCountriesAll=(j.success&&j.data.countries&&j.data.countries.length>0)?j.data.countries:VN_ALL_COUNTRIES;
+    }catch(e){_vnCountriesAll=VN_ALL_COUNTRIES;}
+    vnRenderCountries(_vnCountriesAll);
+}
+function vnRenderCountries(list){
+    const sel=document.getElementById('vn-country');sel.innerHTML=list.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    const ct=document.getElementById('vn-country-count');if(ct)ct.textContent=`${list.length} countr${list.length===1?'y':'ies'} available`;
+}
+function vnFilterCountries(query){const q=query.trim().toLowerCase();vnRenderCountries(q?_vnCountriesAll.filter(c=>c.name.toLowerCase().includes(q)):_vnCountriesAll);}
+async function vnLoadServices(){
+    const cid=document.getElementById('vn-country').value,grid=document.getElementById('vn-grid'),badge=document.getElementById('vn-badge');
+    grid.innerHTML='<p style="color:var(--on-surface-variant);">Loading services…</p>';
+    try{
+        const r=await fetch(`API/virtual_numbers.php?action=get-services&country=${cid}`),j=await r.json();
+        if(!j.success){grid.innerHTML=`<p style="color:red;">${j.message}</p>`;return;}
+        const svcs=j.data.services||[],src=j.data.source||'demo';
+        badge.style.display='';badge.textContent=src==='live'?'🟢 LIVE':'🟡 DEMO';
+        badge.style.background=src==='live'?'rgba(16,185,129,.12)':'rgba(245,158,11,.12)';
+        badge.style.color=src==='live'?'#059669':'#92400e';
+        if(!svcs.length){grid.innerHTML='<p style="color:var(--on-surface-variant);">No services for this country.</p>';return;}
+        grid.innerHTML=svcs.map(s=>`
+            <div onclick="vnPick('${s.code}','${s.name}',${s.cost},${cid})"
+                style="padding:11px;border-radius:14px;border:2px solid var(--border);cursor:pointer;text-align:center;transition:all .2s;background:var(--card-bg);"
+                onmouseover="this.style.borderColor='${s.color}'" onmouseout="this.style.borderColor='var(--border)'">
+                <div style="width:32px;height:32px;border-radius:50%;background:${s.color};margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:.78rem;">${s.name.substring(0,2).toUpperCase()}</div>
+                <p style="margin:0 0 2px;font-weight:700;font-size:.83rem;">${s.name}</p>
+                <p style="margin:0;font-size:.72rem;color:var(--on-surface-variant);">${s.count} avail.</p>
+                <p style="margin:4px 0 0;font-weight:800;color:var(--primary);font-size:.88rem;">₦${s.cost}</p>
+            </div>`).join('');
+    }catch(e){grid.innerHTML='<p style="color:red;">Failed to load services.</p>';console.error(e);}
+}
+function vnPick(code,name,cost,cid){showConfirm('Buy Virtual Number',`Get a ${name} number for ₦${cost}? Valid for 10 minutes.`,'📱',()=>vnBuy(code,name,cost,cid));}
+async function vnBuy(code,name,cost,cid){
+    showToast('Requesting number…','info',3000);
+    try{
+        const r=await fetch('API/virtual_numbers.php?action=buy-number',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:code,country:cid,price:cost})}),j=await r.json();
+        if(!j.success){showToast(j.message||'Failed.','error');return;}
+        const d=j.data;
+        VN.recordId=d.record_id;VN.externalId=d.external_id;VN.number=d.number;VN.otp='';
+        document.getElementById('vn-number-display').textContent=d.number;
+        document.getElementById('vn-active-box').style.display='';
+        document.getElementById('vn-waiting').style.display='';
+        document.getElementById('vn-received').style.display='none';
+        const t=document.getElementById('vn-timer');t.textContent='10:00';t.style.background='#fef3c7';t.style.color='#92400e';
+        VN.secs=600;vnStartClock();vnStartPoll();loadUserData();vnLoadMyNumbers();
+        showToast(`Number assigned: ${d.number}`,'success');
+    }catch(e){showToast('Network error.','error');console.error(e);}
+}
+function vnStartClock(){
+    clearInterval(VN.clock);
+    VN.clock=setInterval(()=>{
+        VN.secs--;const el=document.getElementById('vn-timer');
+        if(el)el.textContent=`${String(Math.floor(VN.secs/60)).padStart(2,'0')}:${String(VN.secs%60).padStart(2,'0')}`;
+        if(VN.secs<=0){clearInterval(VN.clock);clearInterval(VN.poll);if(el){el.textContent='EXPIRED';el.style.background='#fee2e2';el.style.color='#991b1b';}showToast('Number expired. Refund issued if no SMS received.','warning',6000);vnLoadMyNumbers();}
+    },1000);
+}
+function vnStartPoll(){clearInterval(VN.poll);VN.poll=setInterval(vnCheckSMS,5000);}
+async function vnCheckSMS(){
+    if(!VN.externalId&&!VN.recordId)return;
+    try{
+        const r=await fetch(`API/virtual_numbers.php?action=check-sms&record_id=${VN.recordId}&external_id=${VN.externalId}`),j=await r.json();
+        const status=j.data?.status;
+        if(status==='received'){
+            VN.otp=j.data.code;document.getElementById('vn-otp').textContent=VN.otp;
+            document.getElementById('vn-waiting').style.display='none';document.getElementById('vn-received').style.display='';
+            const t=document.getElementById('vn-timer');t.textContent='DONE ✅';t.style.background='rgba(16,185,129,.15)';t.style.color='#059669';
+            clearInterval(VN.poll);clearInterval(VN.clock);showToast('OTP received: '+VN.otp,'success',8000);vnLoadMyNumbers();
+        }else if(status==='cancelled'||status==='expired'){clearInterval(VN.poll);clearInterval(VN.clock);showToast('Number '+status+'.','warning');vnLoadMyNumbers();}
+    }catch(e){console.error(e);}
+}
+async function vnCancel(){
+    if(!confirm('Cancel this number? You will be refunded if no SMS was received.'))return;
+    clearInterval(VN.poll);clearInterval(VN.clock);
+    try{
+        const r=await fetch('API/virtual_numbers.php?action=cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({record_id:VN.recordId,external_id:VN.externalId})}),j=await r.json();
+        showToast(j.message||'Cancelled.','info');document.getElementById('vn-active-box').style.display='none';loadUserData();vnLoadMyNumbers();
+    }catch(e){showToast('Error cancelling.','error');}
+}
+function vnCopyNumber(){navigator.clipboard.writeText(VN.number).then(()=>showToast('Number copied!','success'));}
+function vnCopyOTP(){navigator.clipboard.writeText(VN.otp).then(()=>showToast('OTP copied!','success'));}
+async function vnLoadMyNumbers(){
+    const el=document.getElementById('vn-history');if(!el)return;
+    try{
+        const r=await fetch('API/virtual_numbers.php?action=my-numbers'),j=await r.json(),nums=j.data?.numbers||[];
+        if(!nums.length){el.innerHTML='<p style="color:var(--on-surface-variant);text-align:center;padding:14px;">No numbers yet.</p>';return;}
+        const sc={waiting:['#eff6ff','#1e40af','⏳ Waiting'],received:['#f0fdf4','#166534','✅ Received'],cancelled:['#f3f4f6','#374151','❌ Cancelled'],expired:['#fef2f2','#991b1b','⌛ Expired']};
+        el.innerHTML=`<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.84rem;">
+            <thead><tr style="border-bottom:2px solid var(--border);color:var(--on-surface-variant);text-align:left;">
+                <th style="padding:9px 8px;">Service</th><th style="padding:9px 8px;">Number</th>
+                <th style="padding:9px 8px;">OTP</th><th style="padding:9px 8px;">Status</th><th style="padding:9px 8px;">Expires</th></tr></thead><tbody>
+            ${nums.map(n=>{const[bg,col,lbl]=sc[n.status]||['#f3f4f6','#374151',n.status];return`
+                <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:9px 8px;font-weight:700;">${n.service.toUpperCase()}</td>
+                    <td style="padding:9px 8px;font-family:monospace;">${n.phone_number}</td>
+                    <td style="padding:9px 8px;font-family:monospace;font-weight:800;color:var(--primary);">${n.sms_code||'—'}</td>
+                    <td style="padding:9px 8px;"><span style="padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:${bg};color:${col};">${lbl}</span></td>
+                    <td style="padding:9px 8px;color:var(--on-surface-variant);font-size:.79rem;">${n.expires_at||'—'}</td>
+                </tr>`;}).join('')}
+            </tbody></table></div>`;
+    }catch(e){el.innerHTML='<p style="color:red;">Failed to load history.</p>';}
+}
+
+// ═══════════════════════════════════════════════
+// SOCIAL BOOSTING
+// ═══════════════════════════════════════════════
+let _boostServices={},_boostSelected=null,_boostInitDone=false;
+async function boostInit(){
+    if(_boostInitDone){boostLoadOrders();return;}
+    _boostInitDone=true;boostLoadAPIBalance();await boostLoadServices();boostLoadOrders();
+}
+async function boostLoadAPIBalance(){
+    try{const r=await fetch('API/boosting.php?action=balance'),j=await r.json(),el=document.getElementById('boost-api-balance');
+        el.textContent=j.success?`API Balance: ${j.data.currency} ${parseFloat(j.data.balance).toFixed(2)}`:'API Balance: unavailable';
+    }catch(e){document.getElementById('boost-api-balance').textContent='API Balance: unavailable';}
+}
+async function boostLoadServices(){
+    const container=document.getElementById('boost-services-container');
+    container.innerHTML='<div style="text-align:center;padding:40px;color:var(--on-surface-variant);"><div style="font-size:2rem;margin-bottom:8px;">⏳</div><p>Loading services…</p></div>';
+    try{
+        const r=await fetch('API/boosting.php?action=get-services'),j=await r.json();
+        if(!j.success||!j.data||!j.data.services){container.innerHTML='<p style="color:red;padding:20px;">Failed to load services.</p>';return;}
+        _boostServices=j.data.services;boostRenderServices(_boostServices);
+        const src=j.data.source==='live'?`✅ Live — ${j.data.count} services`:'⚠️ Demo mode';
+        document.getElementById('boost-api-balance').textContent+=` · ${src}`;
+    }catch(e){container.innerHTML='<p style="color:red;padding:20px;">Network error loading services.</p>';}
+}
+const BOOST_CAT_ICONS={instagram:['instagram','ig','insta'],tiktok:['tiktok','tik tok'],facebook:['facebook','fb'],youtube:['youtube','yt'],twitter:['twitter','x.com','tweet'],snapchat:['snapchat','snap'],telegram:['telegram'],spotify:['spotify'],discord:['discord']};
+const BOOST_CAT_EMOJI={instagram:'📸',tiktok:'🎵',facebook:'👥',youtube:'▶️',twitter:'🐦',snapchat:'👻',telegram:'✈️',spotify:'🎧',discord:'💬'};
+function boostGetEmoji(cat){const lc=cat.toLowerCase();for(const[key,words]of Object.entries(BOOST_CAT_ICONS)){if(words.some(w=>lc.includes(w)))return BOOST_CAT_EMOJI[key]||'📣';}return'📣';}
+function boostRenderServices(services,filterQuery=''){
+    const container=document.getElementById('boost-services-container');const q=filterQuery.toLowerCase().trim();let html='',totalVisible=0;
+    for(const[cat,items]of Object.entries(services)){
+        const filtered=q?items.filter(s=>s.name.toLowerCase().includes(q)||cat.toLowerCase().includes(q)):items;
+        if(!filtered.length)continue;totalVisible+=filtered.length;
+        const emoji=boostGetEmoji(cat),catId='bcat_'+cat.replace(/\W+/g,'_');
+        html+=`<div style="margin-bottom:10px;">
+            <div class="boost-category-header" onclick="boostToggleCat('${catId}')">
+                <span style="font-size:1.3rem;">${emoji}</span><h3>${cat}</h3>
+                <span style="font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(107,70,174,.1);color:var(--tertiary);">${filtered.length} service${filtered.length>1?'s':''}</span>
+                <span id="${catId}_arrow" style="margin-left:6px;font-size:.85rem;color:var(--on-surface-variant);transition:transform .2s;">▼</span>
+            </div>
+            <div class="boost-category-body" id="${catId}">
+                ${filtered.map(svc=>`
+                <div class="boost-service-row" id="bsvc_${svc.service}" onclick="boostSelectService(${JSON.stringify(svc).replace(/"/g,'&quot;')})">
+                    <div style="flex:1;min-width:0;"><p style="margin:0;font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${svc.name}</p>
+                    <p style="margin:2px 0 0;font-size:.75rem;color:var(--on-surface-variant);">Min: ${svc.min.toLocaleString()} · Max: ${svc.max.toLocaleString()} ${svc.refill?'· ♻️ Refill':''} ${svc.cancel?'· ✋ Cancel':''}</p></div>
+                    <div style="text-align:right;flex-shrink:0;"><p style="margin:0;font-weight:800;font-size:.95rem;color:var(--primary);">₦${svc.rate_ngn.toLocaleString()}</p><p style="margin:0;font-size:.7rem;color:var(--on-surface-variant);">per 1,000</p></div>
+                </div>`).join('')}
+            </div></div>`;
+    }
+    if(!totalVisible)html=`<div style="text-align:center;padding:40px;color:var(--on-surface-variant);"><div style="font-size:2rem;margin-bottom:8px;">🔍</div><p>No services match "${filterQuery}"</p></div>`;
+    container.innerHTML=html;
+    if(q)document.querySelectorAll('.boost-category-body').forEach(el=>el.classList.add('open'));
+}
+function boostToggleCat(id){const body=document.getElementById(id),arrow=document.getElementById(id+'_arrow');if(!body)return;const isOpen=body.classList.toggle('open');if(arrow)arrow.style.transform=isOpen?'rotate(180deg)':'';}
+function boostFilter(q){boostRenderServices(_boostServices,q);}
+function boostSelectService(svc){
+    if(_boostSelected){const prev=document.getElementById('bsvc_'+_boostSelected.service);if(prev)prev.classList.remove('selected');}
+    _boostSelected=svc;const el=document.getElementById('bsvc_'+svc.service);
+    if(el){el.classList.add('selected');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    document.getElementById('boost-selected-name').textContent=svc.name;
+    document.getElementById('boost-rate-display').textContent='₦'+svc.rate_ngn.toLocaleString();
+    document.getElementById('boost-minmax-display').textContent=svc.min.toLocaleString()+' / '+svc.max.toLocaleString();
+    document.getElementById('boost-qty').value=svc.min;document.getElementById('boost-qty').min=svc.min;document.getElementById('boost-qty').max=svc.max;
+    document.getElementById('boost-link').value='';document.getElementById('boost-order-panel').style.display='';
+    boostCalcTotal();document.getElementById('boost-order-panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function boostCalcTotal(){if(!_boostSelected)return;const qty=parseInt(document.getElementById('boost-qty').value)||0;document.getElementById('boost-total-amount').textContent='₦'+Math.ceil((_boostSelected.rate_ngn/1000)*qty).toLocaleString();}
+function boostClearSelection(){if(_boostSelected){const el=document.getElementById('bsvc_'+_boostSelected.service);if(el)el.classList.remove('selected');}_boostSelected=null;document.getElementById('boost-order-panel').style.display='none';document.getElementById('boost-link').value='';document.getElementById('boost-qty').value='';}
+async function boostPlaceOrder(){
+    if(!_boostSelected){showToast('Select a service first.','error');return;}
+    const link=document.getElementById('boost-link').value.trim(),qty=parseInt(document.getElementById('boost-qty').value);
+    if(!link){showToast('Please enter the link/URL.','error');return;}
+    if(!qty||qty<_boostSelected.min||qty>_boostSelected.max){showToast(`Quantity must be between ${_boostSelected.min} and ${_boostSelected.max}.`,'error');return;}
+    const total=Math.ceil((_boostSelected.rate_ngn/1000)*qty),svcName=_boostSelected.name;
+    showConfirm('Confirm Boost Order',`${svcName}\n${qty.toLocaleString()} units · Total: ₦${total.toLocaleString()}\n\nThis will be deducted from your wallet.`,'🚀',async()=>{
+        const btn=document.getElementById('boost-place-btn');btn.disabled=true;btn.textContent='Placing…';
+        try{
+            const r=await fetch('API/boosting.php?action=place-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:_boostSelected.service,link,quantity:qty,rate:_boostSelected.rate_ngn})}),j=await r.json();
+            if(j.success){showToast(`✅ Order #${j.data.order_id} placed! Delivery starting shortly.`,'success',7000);boostClearSelection();loadUserData();boostLoadOrders();}
+            else{showToast('❌ '+(j.message||'Order failed.'),'error',6000);}
+        }catch(e){showToast('❌ Network error placing order.','error');}
+        btn.disabled=false;btn.textContent='🚀 Place Order';
+    });
+}
+async function boostLoadOrders(){
+    const el=document.getElementById('boost-orders-list');if(!el)return;
+    try{
+        const r=await fetch('API/transactions.php?action=list'),j=await r.json();
+        const orders=(j.data||[]).filter(t=>t.description&&t.description.toLowerCase().includes('boost'));
+        if(!orders.length){el.innerHTML='<p style="color:var(--on-surface-variant);text-align:center;padding:14px;">No boost orders yet.</p>';return;}
+        const statusColors={'Completed':['#f0fdf4','#166534'],'In progress':['#eff6ff','#1e40af'],'Pending':['#fffbeb','#92400e'],'Partial':['#fef3c7','#92400e'],'Processing':['#eff6ff','#1e40af'],'Canceled':['#fef2f2','#991b1b']};
+        el.innerHTML=`<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.83rem;">
+            <thead><tr style="border-bottom:2px solid var(--border);color:var(--on-surface-variant);text-align:left;">
+                <th style="padding:9px 8px;">Date</th><th style="padding:9px 8px;">Service</th><th style="padding:9px 8px;">Amount</th><th style="padding:9px 8px;">Status</th><th style="padding:9px 8px;">Action</th>
+            </tr></thead><tbody>
+            ${orders.map(o=>{const desc=o.description||'',ordMatch=desc.match(/order[:\s#]+(\d+)/i),ordId=ordMatch?ordMatch[1]:null;const[bg,col]=statusColors[o.status]||['#f3f4f6','#374151'];return`<tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:9px 8px;color:var(--on-surface-variant);white-space:nowrap;">${o.created_at}</td>
+                <td style="padding:9px 8px;font-weight:700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${desc.split('—')[1]?.trim()||desc}</td>
+                <td style="padding:9px 8px;font-weight:700;color:#ef4444;">-₦${parseFloat(o.amount).toFixed(2)}</td>
+                <td style="padding:9px 8px;"><span style="padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:${bg};color:${col};">${o.status||'Pending'}</span></td>
+                <td style="padding:9px 8px;">${ordId?`<button onclick="boostCheckStatus('${ordId}',this)" style="background:var(--tertiary);color:white;border:none;padding:4px 10px;border-radius:8px;cursor:pointer;font-size:.75rem;font-weight:700;font-family:inherit;">Check</button>`:'—'}</td>
+            </tr>`;}).join('')}
+            </tbody></table></div>`;
+    }catch(e){el.innerHTML='<p style="color:red;padding:12px;">Failed to load orders.</p>';}
+}
+async function boostCheckStatus(orderId,btn){
+    btn.disabled=true;btn.textContent='…';
+    try{const r=await fetch(`API/boosting.php?action=check-order&order_id=${orderId}`),j=await r.json();
+        if(j.success){const d=j.data;showToast(`Order #${orderId}: ${d.status} · Remains: ${d.remains} · Start: ${d.start_count}`,'info',7000);}
+        else{showToast(j.message||'Could not fetch status.','warning');}
+    }catch(e){showToast('Network error.','error');}
+    btn.disabled=false;btn.textContent='Check';
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.onload=()=>{
+    loadUserData();loadSocialMarket();checkGlobalAnnouncements();
+    const validTabs=['dashboard','social_logins','tools','format','pictures','virtual_numbers','boosting','transactions'];
+    const hash=window.location.hash.replace('#','');
+    if(hash&&validTabs.includes(hash))showTab(hash);
+};
+</script>
+</body>
+</html>

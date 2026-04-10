@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | MajorLogs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Restored Original Colors */
+            --primary-orange: #EF4444;
+            --primary-blue: #DC2626;
+            --success-green: #10B981;
+            --text-dark: #0F172A;
+            --text-gray: #64748B;
+            --bg-color: #ffffff;
+            --bg-gradient: radial-gradient(circle at top right, #f0fdf4, #f8fafc, #ffffff);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --border: rgba(226, 232, 240, 0.8);
+            --input-bg: #F8FAFC;
+            --shadow-float: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            --panel-left: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --text-dark: #F8FAFC;
+            --text-gray: #94A3B8;
+            --bg-color: #020617;
+            --bg-gradient: radial-gradient(circle at top right, #0f172a, #020617, #020617);
+            --glass-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(51, 65, 85, 0.5);
+            --input-bg: #1E293B;
+            --shadow-float: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --panel-left: #0F172A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: var(--shadow-float);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .shape {
+            position: absolute;
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        .shape-1 { width: 400px; height: 400px; background: #dcfce7; top: -100px; left: -100px; }
+        [data-theme="dark"] .shape-1 { background: #1e293b; opacity: 0.2; }
+        .shape-2 { width: 300px; height: 300px; background: #e0f2fe; bottom: -50px; right: -50px; }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 700px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            display: flex;
+            box-shadow: var(--shadow-float);
+            margin: 20px;
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-panel {
+            flex: 1.2;
+            padding: 60px;
+            background: var(--panel-left);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-mini {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+        .brand-mini span { color: var(--primary-orange); }
+
+        .form-panel h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-panel p.desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper { position: relative; }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary-orange);
+            background: var(--panel-left);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            opacity: 0.6;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .visual-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            color: white;
+            overflow: hidden;
+        }
+
+        .visual-panel h3 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; z-index: 2; }
+        .visual-panel p { font-size: 1.1rem; color: #94A3B8; margin-bottom: 3rem; z-index: 2; }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: #CBD5E1;
+        }
+
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            background: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: white;
+        }
+
+        .orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(var(--primary-orange), var(--primary-blue));
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.2;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        @media (max-width: 900px) {
+            .visual-panel { display: none; }
+            .auth-container { max-width: 500px; height: auto; }
+            .form-panel { padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeSwitcher" title="Toggle Theme">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="auth-container">
+        <div class="form-panel">
+            <a href="#" class="brand-mini">Major<span>Logs</span></a>
+            <h2>Admin Login</h2>
+            <p class="desc">Enter your administrative credentials to manage social infrastructure.</p>
+
+            <form id="onboardingForm">
+                <div class="error-message" id="errorMessage" style="background: #FEE2E2; color: #DC2626; padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1rem; display: none;"></div>
+
+                <div class="input-group" style="margin-bottom: 1.25rem;">
+                    <label>Admin Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" name="username" id="username" placeholder="admin_id" required>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 1.25rem;">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔐</span>
+                        <input type="password" name="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="adminLoginBtn">LOGIN TO DASHBOARD</button>
+            </form>
+
+            <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-gray); text-align: center;">
+                Need help with your access? <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">Contact Support</a>
+            </p>
+        </div>
+
+        <div class="visual-panel">
+            <div class="orb"></div>
+            <h3>Master Admin <span>Console.</span></h3>
+            <p>Full control over verified account delivery and API infrastructure monitoring.</p>
+            
+            <ul style="list-style: none; z-index: 2;">
+                <li class="feature-item"><div class="check-circle">✓</div> Manage 12,000+ Agencies</li>
+                <li class="feature-item"><div class="check-circle">✓</div> Monitor Account Health</li>
+                <li class="feature-item"><div class="check-circle">✓</div> Global Infrastructure API</li>
+                <li class="feature-item"><div class="check-circle">✓</div> Direct Priority Support</li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <small style="color: #64748B;">Admin Portal: Protected by 256-bit encryption.</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        themeIcon.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeSwitcher.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.innerText = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        document.getElementById('onboardingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const errorMessage = document.getElementById('errorMessage');
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            errorMessage.style.display = 'none';
+            adminLoginBtn.disabled = true;
+            adminLoginBtn.innerHTML = 'Verifying...';
+            const formData = new FormData(this);
+            
+            try {
+                console.log('Attempting login...');
+                console.log('Username:', formData.get('username'));
+                
+                // CORRECTED PATH - from frontend/ to ../api/
+                const response = await fetch('API/admin_login_process.php', { 
+                    method: 'POST', 
+                    body: formData 
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                console.log('Success value:', data.success);
+                console.log('Message value:', data.message);
+                console.log('Full response:', JSON.stringify(data));
+                
+                if (data.success) {
+                    adminLoginBtn.innerHTML = 'Access Granted ✓';
+                    adminLoginBtn.style.background = '#10B981';
+                    setTimeout(() => { 
+                        window.location.href = data.redirect || 'admin.php'; 
+                    }, 1000);
+                } else {
+                    errorMessage.textContent = data.message || 'Login failed. Please try again.';
+                    errorMessage.style.display = 'block';
+                    adminLoginBtn.disabled = false;
+                    adminLoginBtn.innerHTML = 'LOGIN TO DASHBOARD';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                errorMessage.textContent = 'Network error: ' + error.message;
+                errorMessage.style.display = 'block';
+                adminLoginBtn.disabled = false;
+                adminLoginBtn.innerHTML = 'LOGIN TO DASHBOARD';
+            }
+        });
+
+        const card = document.querySelector('.auth-container');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 900) {
+                const x = (window.innerWidth / 2 - e.pageX) / 100;
+                const y = (window.innerHeight / 2 - e.pageY) / 100;
+                card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>

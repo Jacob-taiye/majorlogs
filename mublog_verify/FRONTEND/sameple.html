@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f6f6ff",
+                    "surface-container-highest": "#d1dcff",
+                    "error-container": "#f95630",
+                    "on-secondary-container": "#832148",
+                    "tertiary": "#6b46ae",
+                    "on-error-container": "#520c00",
+                    "on-surface-variant": "#535b71",
+                    "surface-container": "#e2e7ff",
+                    "on-surface": "#272e42",
+                    "tertiary-dim": "#5f39a1",
+                    "secondary-fixed-dim": "#ffacc4",
+                    "inverse-on-surface": "#959cb5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffeff1",
+                    "primary-container": "#ff7481",
+                    "on-tertiary-fixed": "#22004f",
+                    "outline-variant": "#a5adc6",
+                    "surface-container-low": "#eef0ff",
+                    "on-secondary-fixed-variant": "#8f2a52",
+                    "inverse-primary": "#ff5168",
+                    "error": "#b02500",
+                    "surface-tint": "#b90035",
+                    "primary-fixed": "#ff7481",
+                    "primary-fixed-dim": "#ff586c",
+                    "tertiary-fixed-dim": "#b68ffc",
+                    "on-primary-fixed-variant": "#5f0017",
+                    "surface-container-high": "#d9e2ff",
+                    "background": "#f6f6ff",
+                    "on-primary": "#ffefef",
+                    "secondary-container": "#ffc1d1",
+                    "surface-bright": "#f6f6ff",
+                    "surface-variant": "#d1dcff",
+                    "primary-dim": "#a2002d",
+                    "on-tertiary-container": "#3f1180",
+                    "secondary-fixed": "#ffc1d1",
+                    "secondary": "#9d365c",
+                    "on-primary-container": "#4e0011",
+                    "tertiary-container": "#c1a0ff",
+                    "on-tertiary": "#f9efff",
+                    "error-dim": "#b92902",
+                    "surface-dim": "#c7d4fa",
+                    "tertiary-fixed": "#c1a0ff",
+                    "inverse-surface": "#060e20",
+                    "on-primary-fixed": "#000000",
+                    "on-background": "#272e42",
+                    "on-secondary-fixed": "#690935",
+                    "primary": "#b90035",
+                    "on-error": "#ffefec",
+                    "on-tertiary-fixed-variant": "#481f89",
+                    "secondary-dim": "#8e2951",
+                    "outline": "#6f768e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 w-full bg-[#f6f6ff] dark:bg-slate-950 transition-colors duration-200">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#e11d48]">menu</span>
+<span class="text-2xl font-black italic tracking-tighter text-[#e11d48]">Majorlos</span>
+</div>
+<div class="bg-[#eef0ff] dark:bg-slate-900 px-4 py-2 rounded-full">
+<span class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-[#e11d48]">$1,240.00</span>
+</div>
+</header>
+<main class="mt-20 px-6 space-y-8">
+<!-- Hero Greeting Section -->
+<section class="pt-4">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional young man with a confident expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxMqH0BYOK1Xorw_GDMNBP1WLfvJ1RVkxI0k4E3FevgoVixRI4LimAn50XG2NCPRkrBDAHYZ4nCPQuRg6rb3W0sgepf6BNap3D4FZEfMv_dg4efD8ZABKJb1EXzJ9J_KcoCgMshUEVTzCQdw6EWpZ4tHZg0OllxLre0t6BnuIYPLXr5RW1QvjMHY7OpZa12FirENxb0Y-_pxXOo9nDrxWibEOXEyJS9videV9A9KJthOvNKDG6ZdS_FmSLany6IivRor5NfYMErA"/>
+</div>
+<div>
+<h1 class="text-2xl font-bold tracking-tight leading-tight">Welcome back, Alex</h1>
+<p class="text-on-surface-variant text-sm font-medium">Your social dominance is growing today.</p>
+</div>
+</div>
+</section>
+<!-- Velocity Metric Card (The Bento Grid Start) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-6 rounded-[2rem] text-on-primary shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-1">Current Balance</p>
+<h2 class="text-4xl font-extrabold tracking-tighter mb-4">$1,240.00</h2>
+<div class="flex gap-2">
+<button class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined text-sm">add_circle</span> Add Funds
+                        </button>
+<button class="bg-white text-primary px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-sm">history</span> History
+                        </button>
+</div>
+</div>
+<!-- Abstract decorative element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Kinetic Stats -->
+<div class="bg-surface-container-lowest p-5 rounded-[1.5rem] flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary mb-4" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Active Boosts</p>
+<h3 class="text-2xl font-extrabold tracking-tight">12</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-[1.5rem] flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary mb-4" data-weight="fill" style="font-variation-settings: 'FILL' 1;">phone_iphone</span>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Numbers</p>
+<h3 class="text-2xl font-extrabold tracking-tight">04</h3>
+</div>
+</div>
+</section>
+<!-- Service Shortcuts (Editorial Style) -->
+<section class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-[0.2em] text-on-surface-variant">Premium Services</h3>
+<!-- Social Market -->
+<div class="group bg-surface-container-low p-1 rounded-[2.2rem] transition-all hover:translate-y-[-2px]">
+<div class="bg-surface-container-lowest p-4 rounded-[2rem] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">storefront</span>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Social Market</h4>
+<p class="text-xs text-on-surface-variant">Accounts and social assets</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Virtual Numbers -->
+<div class="group bg-surface-container-low p-1 rounded-[2.2rem] transition-all hover:translate-y-[-2px]">
+<div class="bg-surface-container-lowest p-4 rounded-[2rem] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl">vpn_key</span>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Virtual Numbers</h4>
+<p class="text-xs text-on-surface-variant">Global SMS verification</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Boosting -->
+<div class="group bg-surface-container-low p-1 rounded-[2.2rem] transition-all hover:translate-y-[-2px]">
+<div class="bg-surface-container-lowest p-4 rounded-[2rem] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Social Boosting</h4>
+<p class="text-xs text-on-surface-variant">Viral momentum tools</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Dynamic Feed Fragment -->
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 md:hidden">
+<div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-t-[2rem] flex justify-around items-center px-4 pb-6 pt-3 shadow-[0px_-10px_30px_rgba(39,46,66,0.08)]">
+<!-- Market Active -->
+<div class="flex flex-col items-center justify-center text-[#e11d48] dark:text-[#f43f5e] scale-110">
+<span class="material-symbols-outlined text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-tighter mt-1">Market</span>
+</div>
+<!-- Logins Inactive -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#e11d48] transition-colors duration-200">
+<span class="material-symbols-outlined text-2xl">vpn_key</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-tighter mt-1">Logins</span>
+</div>
+<!-- Numbers Inactive -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#e11d48] transition-colors duration-200">
+<span class="material-symbols-outlined text-2xl">settings_remote</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-tighter mt-1">Numbers</span>
+</div>
+<!-- Boost Inactive -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#e11d48] transition-colors duration-200">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-tighter mt-1">Boost</span>
+</div>
+</div>
+</nav>
+</body></html>

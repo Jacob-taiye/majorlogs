@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MajorLogs - Premium Social Assets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface":"#ffffff","surface-container-low":"#131313","on-primary-fixed":"#000000",
+          "on-tertiary-fixed":"#280047","primary-fixed":"#ff7767","primary-dim":"#e2241f",
+          "inverse-primary":"#c1000a","surface-container-highest":"#262626","primary-fixed-dim":"#ff5b4b",
+          "surface-tint":"#ff8e80","primary":"#ff8e80","tertiary-fixed":"#d19aff",
+          "tertiary-container":"#c68df7","secondary-fixed":"#e4e2e1","surface":"#0e0e0e",
+          "surface-bright":"#2c2c2c","secondary-container":"#474747","on-error-container":"#ffb2b9",
+          "on-primary":"#650002","background":"#0e0e0e","tertiary-dim":"#be85ee",
+          "on-primary-container":"#4f0001","error-dim":"#d73357","on-tertiary-container":"#3e006a",
+          "surface-dim":"#0e0e0e","surface-variant":"#262626","on-secondary-container":"#d2d0cf",
+          "error-container":"#a70138","on-secondary-fixed":"#3f3f3f","surface-container-lowest":"#000000",
+          "on-surface-variant":"#adaaaa","on-secondary":"#525252","tertiary":"#d29dff",
+          "surface-container-high":"#20201f","on-primary-fixed-variant":"#610002",
+          "inverse-on-surface":"#565555","inverse-surface":"#fcf9f8","on-background":"#ffffff",
+          "on-error":"#490013","on-tertiary":"#4b1079","outline-variant":"#484847",
+          "secondary-dim":"#d6d4d3","surface-container":"#1a1a1a","secondary-fixed-dim":"#d6d4d3",
+          "error":"#ff6e84","outline":"#767575","tertiary-fixed-dim":"#c48bf4",
+          "primary-container":"#ff7767","secondary":"#e4e2e1","on-tertiary-fixed-variant":"#531a80",
+          "on-secondary-fixed-variant":"#5c5b5b"
+        },
+        borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+        fontFamily: { headline:["Space Grotesk"], body:["Manrope"], label:["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .glass-card { background: rgba(26,26,26,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .kinetic-gradient { background: linear-gradient(135deg, #ff8e80 0%, #e2241f 100%); }
+  .asymmetric-glow { background: radial-gradient(circle at top right, rgba(255,119,103,0.04) 0%, transparent 50%); }
+  body { min-height: max(884px, 100dvh); }
+
+  /* LIGHT MODE */
+  html:not(.dark) body { background-color: #fff5f5 !important; color: #111827; }
+  html:not(.dark) .asymmetric-glow { background: radial-gradient(circle at top right, rgba(239,68,68,0.07) 0%, transparent 50%) !important; }
+  html:not(.dark) header { background-color: rgba(255,255,255,0.92) !important; border-bottom: 1px solid #fecaca !important; }
+
+  /* Premium section text – high contrast on light bg */
+  html:not(.dark) .prem-heading { color: #111827 !important; }
+  html:not(.dark) .prem-accent  { color: #dc2626 !important; }
+  html:not(.dark) .prem-sub     { color: #374151 !important; }
+  html:not(.dark) .prem-feat    { color: #374151 !important; font-weight: 700 !important; }
+  html:not(.dark) .status-wrap  { background: rgba(220,38,38,0.1) !important; border-color: rgba(220,38,38,0.3) !important; }
+  html:not(.dark) .status-lbl   { color: #7f1d1d !important; }
+  html:not(.dark) .status-dot, html:not(.dark) .status-ping { background: #ef4444 !important; }
+
+  /* Form card */
+  html:not(.dark) .glass-card { background: rgba(255,255,255,0.97) !important; border-color: #fecaca !important; box-shadow: 0 25px 50px -12px rgba(220,38,38,0.1) !important; }
+  html:not(.dark) .glass-card h2      { color: #111827 !important; }
+  html:not(.dark) .glass-card label   { color: #4b5563 !important; }
+  html:not(.dark) .glass-card input   { background: #fff5f5 !important; color: #111827 !important; border: 1px solid #fecaca !important; }
+  html:not(.dark) .glass-card input::placeholder { color: #9ca3af !important; }
+  html:not(.dark) .glass-card input:focus { background: #fff !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.15) !important; }
+  html:not(.dark) .glass-card .material-symbols-outlined { color: #f87171 !important; }
+  html:not(.dark) .sso-btn  { background: #fff5f5 !important; border-color: #fecaca !important; }
+  html:not(.dark) .sso-lbl  { color: #374151 !important; }
+  html:not(.dark) .divider-line { background: #fecaca !important; }
+  html:not(.dark) .divider-txt  { color: #9ca3af !important; }
+  html:not(.dark) .card-foot    { color: #4b5563 !important; }
+  html:not(.dark) .card-foot-brand { color: #111827 !important; }
+  html:not(.dark) .card-foot-link  { color: #dc2626 !important; }
+  html:not(.dark) .forgot-link     { color: #dc2626 !important; }
+  html:not(.dark) #loginBtn { background: linear-gradient(135deg, #ef4444, #dc2626) !important; box-shadow: 0 10px 20px rgba(239,68,68,0.25) !important; }
+  html:not(.dark) #errorMessage { background: #fee2e2 !important; border-color: #fca5a5 !important; color: #dc2626 !important; }
+  html:not(.dark) .stat-lbl { color: #9ca3af !important; }
+  html:not(.dark) .stat-val { color: #111827 !important; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary selection:text-on-primary-container overflow-x-hidden asymmetric-glow">
+
+<header class="fixed top-0 w-full z-50 bg-zinc-950/40 backdrop-blur-xl flex justify-between items-center px-6 py-4 shadow-[0_0_40px_rgba(229,57,53,0.08)]">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-red-500">shopping_cart</span>
+    <h1 class="text-2xl font-['Space_Grotesk'] font-bold tracking-tighter text-red-500 italic">MAJORLOGS</h1>
+  </div>
+  <button id="themeSwitcher" class="text-zinc-500 hover:text-red-400 transition-colors p-2 rounded-full hover:bg-surface-container-high active:scale-95 duration-100" title="Toggle Theme">
+    <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
+  </button>
+</header>
+
+<main class="relative flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-12 overflow-hidden">
+  <div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="w-full max-w-md relative z-10">
+
+    <!-- Premium heading -->
+    <div class="mb-10 text-center md:text-left">
+      <div class="status-wrap inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-surface-container-highest/50 border border-outline-variant/10">
+        <span class="flex h-2 w-2 relative">
+          <span class="status-ping animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+          <span class="status-dot relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+        </span>
+        <span class="status-lbl text-[10px] font-label font-bold tracking-widest uppercase text-on-surface-variant">Marketplace Status: Live</span>
+      </div>
+      <h2 class="prem-heading font-headline text-4xl md:text-5xl font-bold tracking-tighter text-on-surface mb-3 leading-tight">
+        Premium Social Assets &amp; <br/><span class="prem-accent text-primary italic">Virtual Identity.</span>
+      </h2>
+      <p class="prem-sub font-body text-on-surface-variant text-lg">Protecting your digital identity with secure, verified assets. Enter your credentials to access the marketplace.</p>
+      <div class="mt-8 grid grid-cols-2 gap-y-3 gap-x-4">
+        <div class="flex items-center gap-2"><span class="prem-accent material-symbols-outlined text-primary text-sm">verified</span><span class="prem-feat text-xs font-bold text-on-surface-variant uppercase tracking-wider">Verified Accounts</span></div>
+        <div class="flex items-center gap-2"><span class="prem-accent material-symbols-outlined text-primary text-sm">sms</span><span class="prem-feat text-xs font-bold text-on-surface-variant uppercase tracking-wider">Instant SMS</span></div>
+        <div class="flex items-center gap-2"><span class="prem-accent material-symbols-outlined text-primary text-sm">image</span><span class="prem-feat text-xs font-bold text-on-surface-variant uppercase tracking-wider">Media Assets</span></div>
+        <div class="flex items-center gap-2"><span class="prem-accent material-symbols-outlined text-primary text-sm">api</span><span class="prem-feat text-xs font-bold text-on-surface-variant uppercase tracking-wider">Bulk API</span></div>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div class="glass-card rounded-[2rem] p-8 md:p-10 shadow-2xl border border-outline-variant/10 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl pointer-events-none"></div>
+
+      <div id="errorMessage" class="hidden mb-4 px-4 py-3 rounded-xl bg-red-900/40 border border-red-500/30 text-red-300 text-sm font-label"></div>
+
+      <form id="onboardingForm" class="space-y-6">
+        <div class="space-y-2">
+          <label class="block font-label text-sm font-semibold text-on-surface-variant ml-1">Username</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="material-symbols-outlined text-zinc-500 text-xl">person</span>
+            </div>
+            <input id="username" name="username" type="text" placeholder="e.g. jdoe_agency" required
+              class="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-zinc-600 focus:ring-1 focus:ring-primary/40 transition-all font-body"/>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center px-1">
+            <label class="font-label text-sm font-semibold text-on-surface-variant">Security Passkey</label>
+            <a class="forgot-link text-xs font-bold text-primary/80 hover:text-primary transition-colors uppercase tracking-wider" href="#">Forgot?</a>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="material-symbols-outlined text-zinc-500 text-xl">shield_lock</span>
+            </div>
+            <input id="password" name="password" type="password" placeholder="••••••••" required
+              class="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-12 text-on-surface placeholder:text-zinc-600 focus:ring-1 focus:ring-primary/40 transition-all font-body"/>
+            <div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer" id="togglePassword">
+              <span class="material-symbols-outlined text-zinc-500 hover:text-on-surface transition-colors" id="eyeIcon">visibility</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" id="loginBtn"
+            class="w-full kinetic-gradient text-on-primary-fixed font-headline font-bold text-lg py-4 rounded-xl shadow-[0_10px_20px_rgba(226,36,31,0.2)] hover:shadow-[0_15px_30px_rgba(226,36,31,0.3)] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group">
+            <span id="loginBtnText">INITIALIZE SECURE ACCESS</span>
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" id="loginBtnIcon">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 py-2">
+          <div class="divider-line h-[1px] flex-1 bg-outline-variant/15"></div>
+          <span class="divider-txt font-label text-[10px] font-bold text-zinc-600 tracking-[0.2em] uppercase">Enterprise SSO</span>
+          <div class="divider-line h-[1px] flex-1 bg-outline-variant/15"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <button type="button" class="sso-btn flex items-center justify-center gap-2 py-3.5 bg-surface-container-high hover:bg-surface-container-highest rounded-xl transition-colors active:scale-95 border border-outline-variant/5">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKH5s2pIZswvylYOfWBMtq2X0FxncDsa93kNU85mYT6YIhNIMvT-yafD_W0Eua3hp4ocysVpMIFZ2BcN_VuKUTCNTpk3_SlucLIEXX8eX16B3Y1lv_rl3OXw6EgAD5HgDuqlkwXAWTcSMyR5qxjwuQS4rLPmqUwp1Kx0kAbTFNvVX0pM0dLuI36lDOLw74S1WqbTkeQYBDyVOKjFRz7n-zzYqfyWQsyzy7T6m5IzuyBKDeSK0JpPMA7a01zGIRZxPYtlu4MPVG3w" alt="Google" class="w-5 h-5 grayscale opacity-70"/>
+            <span class="sso-lbl font-label text-sm font-bold text-on-surface-variant">Google</span>
+          </button>
+          <button type="button" class="sso-btn flex items-center justify-center gap-2 py-3.5 bg-surface-container-high hover:bg-surface-container-highest rounded-xl transition-colors active:scale-95 border border-outline-variant/5">
+            <span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+            <span class="sso-lbl font-label text-sm font-bold text-on-surface-variant">GitHub</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="card-foot mt-8 text-center font-body text-sm text-on-surface-variant">
+        Unauthorized access to <span class="card-foot-brand text-on-surface font-bold">MajorLogs Marketplace</span> is strictly prohibited.
+        <a class="card-foot-link text-primary font-bold hover:underline ml-1" href="signup.html">Apply for vendor access.</a>
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-8 px-4 opacity-50 hover:opacity-100 transition-opacity duration-500">
+      <div class="space-y-1">
+        <p class="stat-lbl font-label text-[10px] font-extrabold text-zinc-600 tracking-widest uppercase">Asset Verification</p>
+        <p class="stat-val font-headline font-bold text-on-surface">100% Guaranteed</p>
+      </div>
+      <div class="space-y-1 text-right">
+        <p class="stat-lbl font-label text-[10px] font-extrabold text-zinc-600 tracking-widest uppercase">Global Availability</p>
+        <p class="stat-val font-headline font-bold text-on-surface">24/7 Delivery</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="fixed inset-0 pointer-events-none z-[1] opacity-[0.03]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqhWJlWUHoocGyOrm5CBbQ9-0Eif_2pZmTq-vLS1Bpzlcay7yHHOQ0QSMRoUCZd3EamKjxcwYituqOY4Gt_RMrlfB3LG7a9qK1Akwo4KNVra9LdA4vqVv_P-JQ0wnA1X5xSL0lHyYUAUY8cRnE27K7UqNMMEXxjxnWnMWCOYvgn-Mj0Qao0E27lfYIuv5A9pXO1ePELOLprHSTktHEf4b-seIc97ouchXbzsAf0g0Brw46MLkq-QVbTGR5dHsPsF4RBuulnmyx6w');"></div>
+
+<script>
+  const switcher = document.getElementById('themeSwitcher');
+  const iconEl   = document.getElementById('themeIcon');
+  const html     = document.documentElement;
+
+  const saved = localStorage.getItem('theme') || 'dark';
+  html.className = saved === 'dark' ? 'dark' : '';
+  iconEl.textContent = saved === 'dark' ? 'light_mode' : 'dark_mode';
+
+  switcher.addEventListener('click', () => {
+    const isDark = html.classList.contains('dark');
+    html.className = isDark ? '' : 'dark';
+    const next = isDark ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    iconEl.textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
+  });
+
+  document.getElementById('togglePassword').addEventListener('click', () => {
+    const pw  = document.getElementById('password');
+    const eye = document.getElementById('eyeIcon');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+    eye.textContent = pw.type === 'password' ? 'visibility' : 'visibility_off';
+  });
+
+  document.getElementById('onboardingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const errorEl = document.getElementById('errorMessage');
+    const btn     = document.getElementById('loginBtn');
+    const btnText = document.getElementById('loginBtnText');
+    const btnIcon = document.getElementById('loginBtnIcon');
+    errorEl.classList.add('hidden');
+    btn.disabled = true;
+    btnText.textContent = 'Logging in...';
+    btnIcon.textContent = 'hourglass_empty';
+    try {
+      const res  = await fetch('/API/login_process.php', { method: 'POST', body: new FormData(this) });
+      const data = await res.json();
+      if (data.success) {
+        btnText.textContent = 'Access Granted ✓';
+        btnIcon.textContent = 'check_circle';
+        btn.style.background = 'linear-gradient(135deg,#10B981,#059669)';
+        setTimeout(() => { window.location.href = data.redirect || 'admin.html'; }, 1000);
+      } else {
+        errorEl.textContent = data.message;
+        errorEl.classList.remove('hidden');
+        btn.disabled = false;
+        btnText.textContent = 'INITIALIZE SECURE ACCESS';
+        btnIcon.textContent = 'arrow_forward';
+      }
+    } catch {
+      errorEl.textContent = 'An error occurred. Please try again.';
+      errorEl.classList.remove('hidden');
+      btn.disabled = false;
+      btnText.textContent = 'INITIALIZE SECURE ACCESS';
+      btnIcon.textContent = 'arrow_forward';
+    }
+  });
+</script>
+</body>
+</html>
